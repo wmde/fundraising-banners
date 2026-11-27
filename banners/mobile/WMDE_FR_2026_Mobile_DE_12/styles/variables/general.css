@@ -1,6 +1,6 @@
 .wmde-banner {
 	--progress-height: 1rem;
-	--progress-font-size: var( --type-step-00 );
+	--progress-font-size: var( --type-step-000 );
 	--progress-min-width: 0%;
 	--progress-padding: 0;
 	--progress-bar-padding: 3px;
@@ -11,6 +11,8 @@
 
 	--nav-button-padding: var( --space-3xs );
 	--nav-button-font-size: var( --type-step-000 );
+
+	--slider-pagination-height: var( --space-l );
 
 	--form-font-size: var( --type-step-0 );
 	--form-font-weight: var( --font-normal );
