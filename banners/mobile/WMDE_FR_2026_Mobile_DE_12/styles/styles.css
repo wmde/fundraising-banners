@@ -10,6 +10,7 @@
 @import '@src/styles/utilities/banner-transition.css';
 @import '@src/styles/utilities/link-button.css';
 @import '@src/styles/utilities/visually-hidden.css';
+@import 'utilities/content-hider.css';
 
 /* Compositions */
 @import '@src/styles/compositions/cluster.css';

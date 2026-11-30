@@ -3,7 +3,7 @@
 	--prose-padding: var( --space-s );
 
 	background: var( --mini-background );
-	padding-inline: var( --gutter );
+	padding-inline: var( --space-3xs-2xs );
 	flex: 1 1 100%;
 	height: 100%;
 	display: flex;

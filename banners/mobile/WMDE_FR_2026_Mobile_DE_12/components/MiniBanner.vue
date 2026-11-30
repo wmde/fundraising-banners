@@ -4,11 +4,11 @@
 		<header class="wmde-c-repel" role="none" data-nowrap>
 			<div class="wmde-c-cluster">
 				<button class="wmde-b-nav-button" @click.prevent="$emit( 'showFundsModal' )" :title="$translate( 'use-of-funds-link-description' )" :tabindex="tabIndex">
-					<InfoIconStraight/> Warum spenden?
+					<InfoIconStraight class="wmde-u-content-hider"/> Warum spenden?
 				</button>
 
 				<button class="wmde-b-nav-button" @click.prevent="$emit( 'alreadyDonatedClicked' )" :tabindex="tabIndex">
-					<TickIcon/> {{ $translate( 'mini-banner-already-donated-button' ) }}
+					<TickIcon class="wmde-u-content-hider"/> {{ $translate( 'mini-banner-already-donated-button' ) }}
 				</button>
 			</div>
 
