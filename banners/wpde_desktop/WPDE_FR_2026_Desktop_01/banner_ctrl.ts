@@ -19,9 +19,12 @@ import { createFormActions } from '@src/createFormActions';
 import messages from './messages';
 import { LocaleFactoryWpDe } from '@src/utils/LocaleFactory/LocaleFactoryWpDe';
 import { WindowTimer } from '@src/utils/Timer';
+import DailyAmounts2025 from '@src/utils/DynamicContent/DailyAmounts2025';
 
+const date = new Date();
 const localeFactory = new LocaleFactoryWpDe();
 const translator = new Translator( messages );
+const formatters = localeFactory.getFormatters();
 
 // Tracking placeholders will be replaced by webpack string-replace-loader
 // using the campaign configuration ( campaign_info.toml ) for the correct values
@@ -45,6 +48,7 @@ const app = createVueApp( BannerConductor, {
 	bannerCategory: 'fundraising',
 	bannerProps: {
 		useOfFundsContent: localeFactory.getUseOfFundsLoader().getContent(),
+		dailyAmounts: new DailyAmounts2025( date, page.getCampaignParameters(), formatters ),
 	},
 	resizeHandler: new WindowResizeHandler(),
 	banner: Banner,
@@ -54,8 +58,8 @@ const app = createVueApp( BannerConductor, {
 app.use( TranslationPlugin, translator );
 app.use( DynamicTextPlugin, {
 	campaignParameters: page.getCampaignParameters(),
-	date: new Date(),
-	formatters: localeFactory.getFormatters(),
+	date,
+	formatters,
 	impressionCount,
 	translator
 } );
