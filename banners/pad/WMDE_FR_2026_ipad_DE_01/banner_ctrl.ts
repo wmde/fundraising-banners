@@ -22,7 +22,9 @@ import { createFormActions } from '@src/createFormActions';
 import messages from './messages';
 import { LocaleFactoryDe } from '@src/utils/LocaleFactory/LocaleFactoryDe';
 import { WindowTimer } from '@src/utils/Timer';
+import DailyAmounts2025 from '@src/utils/DynamicContent/DailyAmounts2025';
 
+const date = new Date();
 const localeFactory = new LocaleFactoryDe();
 const translator = new Translator( messages );
 const mediaWiki = new WindowMediaWiki();
@@ -30,6 +32,8 @@ const page = new PageWPORG( mediaWiki, ( new SkinFactory( mediaWiki ) ).getSkin(
 const runtimeEnvironment = new UrlRuntimeEnvironment( window.location );
 const impressionCount = new LocalImpressionCount( page.getTracking().keyword, runtimeEnvironment );
 const tracker = new LegacyTrackerWPORG( mediaWiki, page.getTracking().keyword, eventMappings, runtimeEnvironment );
+
+const formatters = localeFactory.getFormatters();
 
 const app = createVueApp( BannerConductor, {
 	page,
@@ -39,7 +43,8 @@ const app = createVueApp( BannerConductor, {
 	},
 	bannerCategory: 'fundraising',
 	bannerProps: {
-		useOfFundsContent: localeFactory.getUseOfFundsLoader().getContent()
+		useOfFundsContent: localeFactory.getUseOfFundsLoader().getContent(),
+		dailyAmounts: new DailyAmounts2025( date, page.getCampaignParameters(), formatters ),
 	},
 	resizeHandler: new WindowResizeHandler(),
 	banner: Banner,
@@ -50,8 +55,8 @@ const app = createVueApp( BannerConductor, {
 app.use( TranslationPlugin, translator );
 app.use( DynamicTextPlugin, {
 	campaignParameters: page.getCampaignParameters(),
-	date: new Date(),
-	formatters: localeFactory.getFormatters(),
+	date,
+	formatters,
 	impressionCount,
 	translator
 } );
