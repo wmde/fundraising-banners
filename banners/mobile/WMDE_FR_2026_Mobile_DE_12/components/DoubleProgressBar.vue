@@ -10,10 +10,15 @@
 				{{ progressBarContent.donationTargetAmount }}
 			</template>
 			<template #fill-text>
-				<HandIcon/>
+				<HandIcon class="wmde-u-content-hider"/>
 			</template>
 			<template #target-text>
-				{{ progressBarContent.amountNeeded }}
+				<span class="wmde-u-content-hider">
+					{{ progressBarContent.amountNeeded }}
+				</span>
+				<span class="wmde-u-content-hider-large">
+					{{ progressBarContent.amountNeeded.replace( 'Noch', 'Es' ) }}
+				</span>
 			</template>
 			<template #screen-reader-text>
 				{{
@@ -32,7 +37,7 @@
 			class="wmde-c-flow"
 		>
 			<template #fill-text>
-				<TimerIcon/>
+				<TimerIcon class="wmde-u-content-hider"/>
 			</template>
 			<template #target-text>
 				{{ daysLeftSentence }}

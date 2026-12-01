@@ -593,7 +593,7 @@ describe( 'WMDE_FR_2026_Mobile_DE_12_ctrl', () => {
 		it( 'shows drama elements in the progress bar', async () => {
 			const { bannerElements } = getWrapper();
 
-			expect( bannerElements.progressBarDramaText().text() ).toStrictEqual( 'progress-drama 4.2m €' );
+			expect( bannerElements.progressBarDramaText().text() ).toStrictEqual( 'progress-dramaprogress-drama-short 4.2m €' );
 		} );
 
 		it( 'passes the progress to the progress bar', async () => {

@@ -52,7 +52,7 @@ import { inject, onMounted, onUnmounted, watch } from 'vue';
 import KeenSliderSlide from '@src/components/Slider2026/KeenSliderSlide.vue';
 import AnimatedText from '@src/components/AnimatedText2026/AnimatedText.vue';
 import { useLiveDateAndTime } from '@src/components/composables/useLiveDateAndTime';
-import ProgressBar from '../components/ProgressBar.vue';
+import ProgressBar from '../components/DoubleProgressBar.vue';
 import { DailyAmounts } from '@src/utils/DynamicContent/DailyAmounts2025';
 
 interface Props {

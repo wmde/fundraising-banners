@@ -37,6 +37,7 @@ const messages: TranslationMessages = {
 	'form-error': 'Bitte Formular vervollständigen',
 	'progress-today': 'Heute:',
 	'progress-drama': 'Letztes Jahr bereits:',
+	'progress-drama-short': 'Letztes Jahr:',
 };
 
 export default messages;

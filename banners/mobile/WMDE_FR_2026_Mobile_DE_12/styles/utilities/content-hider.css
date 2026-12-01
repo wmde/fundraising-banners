@@ -3,3 +3,9 @@
 		display: none;
 	}
 }
+
+@media ( min-width: 394px ) {
+	.wmde-u-content-hider-large {
+		display: none;
+	}
+}

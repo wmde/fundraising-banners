@@ -76,7 +76,7 @@
 
 	--progress-track-background: var( --color-green-550 );
 	--progress-fill-background: var( --color-orange );
-	--progress-time-fill-background: var( --color-red-600 );
+	--progress-time-fill-background: var( --color-blue );
 
 	--soft-close-countdown: var( --color-blue );
 	--soft-close-background: var( --color-white );
