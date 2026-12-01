@@ -9,6 +9,7 @@ import SoftCloseDe from '@src/components/SoftClose/messages/SoftClose.de';
 import ContentCopier from '@src/components/ContentCopier/messages/ContentCopier.de';
 import BannerConductor from '@src/components/BannerConductor/messages/BannerConductor.de';
 import ProgressBar from '@src/components/ProgressBar2026/messages/ProgressBar.de';
+import DoubleProgressBar from '@src/components/ProgressBar/messages/DoubleProgressBar.de';
 
 const messages: TranslationMessages = {
 	...DynamicCampaignTextDe,
@@ -21,6 +22,7 @@ const messages: TranslationMessages = {
 	...ContentCopier,
 	...BannerConductor,
 	...ProgressBar,
+	...DoubleProgressBar,
 
 	'already-donated-link': 'Habe schon gespendet',
 	'soft-close-prompt': 'Dürfen wir später nochmal fragen?',
@@ -32,7 +34,7 @@ const messages: TranslationMessages = {
 	'custom-amount-placeholder': 'Wahlbetrag',
 	'upgrade-to-yearly-header': 'Bitte spenden Sie {{amount}} jährlich!',
 
-	'prefix-days-left': 'Noch',
+	'prefix-days-left': 'Nur noch',
 
 	'visitors-vs-donors-sentence': 'Über {{millionImpressionsPerDay}} Millionen Mal wird unser Spendenaufruf täglich angezeigt, aber nur rund {{totalNumberOfDonors}} Menschen haben bisher gespendet.',
 	'visitors-vs-donors-sentence-last-year': 'Über {{millionImpressionsPerDay}} Millionen Mal wird unser Spendenaufruf täglich angezeigt, aber nur rund {{totalNumberOfDonors}} Menschen haben bisher gespendet – das sind sogar {{fewerDonorsThanLastYear}} weniger als letztes Jahr.',
@@ -42,6 +44,7 @@ const messages: TranslationMessages = {
 	'form-error': 'Bitte Formular vervollständigen',
 	'progress-today': 'Heute:',
 	'progress-drama': 'Letztes Jahr bereits:',
+	'amount-missing': 'Uns fehlen noch {{amount}}',
 };
 
 export default messages;

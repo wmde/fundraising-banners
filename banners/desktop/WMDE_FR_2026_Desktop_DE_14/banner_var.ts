@@ -28,7 +28,6 @@ import { WindowTimer } from '@src/utils/Timer';
 import { currentCampaignTimePercentage } from '@src/components/ProgressBar/currentCampaignTimePercentage';
 import { Locales } from '@src/domain/Locales';
 import { LocalStorageCloseTracker } from '@src/utils/LocalCloseTracker';
-import DailyAmounts2025 from '@src/utils/DynamicContent/DailyAmounts2025';
 import { dailyDonors2025 } from '@src/utils/DynamicContent/DailyDonors2025';
 
 const date = new Date();
@@ -53,7 +52,6 @@ const app = createVueApp( BannerConductor, {
 		useOfFundsContent: localeFactory.getUseOfFundsLoader().getContent(),
 		donationLink: createFallbackDonationURL( page.getTracking(), impressionCount ),
 		localCloseTracker: new LocalStorageCloseTracker( 'deDesktop', null ),
-		dailyAmounts: new DailyAmounts2025( date, page.getCampaignParameters(), formatters ),
 	},
 	resizeHandler: new WindowResizeHandler(),
 	banner: Banner,

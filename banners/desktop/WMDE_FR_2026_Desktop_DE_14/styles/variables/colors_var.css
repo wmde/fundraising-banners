@@ -47,8 +47,10 @@
 	--color-callout-error-border: var( --color-red-600 );
 	--color-callout-error-background: var( --color-red-100 );
 
-	--progress-track-border-color: var( --color-red-600 );
 	--progress-fill-background: var( --color-red-600 );
+	--progress-track-background: var( --color-red-100 );
+	--progress-time-fill-background: #14213d;
+	--progress-time-track-background: #dde4e9;
 	--progress-fill-color: var( --color-white );
 
 	--soft-close-countdown: var( --color-red-600 );
