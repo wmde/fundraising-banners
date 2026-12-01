@@ -9,13 +9,15 @@
 		{{ campaignDaySentence }}
 		Insgesamt spenden 99&nbsp;% nichts – sie übergehen diesen Aufruf. Wikipedia wird
 		durch Spenden von durchschnittlich {{ averageDonation }} finanziert.
+		Dieses Jahr spenden jedoch weniger Menschen als sonst, dabei steigen auch unsere Kosten.
 	</p>
 	<p>
 		Doch schon mit einer Spende von 5&nbsp;€ kann Wikipedia sich auch in Zukunft erfolgreich
 		entwickeln. {{ visitorsVsDonorsSentence }}
 	</p>
 	<p>
-		Die meisten Menschen spenden, weil sie Wikipedia nützlich finden. Hat Wikipedia Ihnen in diesem
+		Die meisten Menschen spenden, weil sie Wikipedia nützlich finden
+		und einen kostenfreien Zugang zu Wissen für alle unbedingt erhalten möchten. Hat Wikipedia Ihnen in diesem
 		Jahr Wissen im Wert einer Tasse Kaffee geschenkt? Dann nehmen Sie sich doch bitte eine Minute
 		Zeit und geben Sie etwas zurück. Vielen Dank!
 	</p>
