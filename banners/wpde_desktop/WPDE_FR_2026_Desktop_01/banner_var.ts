@@ -20,6 +20,7 @@ import messages from './messages';
 import { LocaleFactoryWpDe } from '@src/utils/LocaleFactory/LocaleFactoryWpDe';
 import { WindowTimer } from '@src/utils/Timer';
 import DailyAmounts2025 from '@src/utils/DynamicContent/DailyAmounts2025';
+import { dailyDonors2025 } from '@src/utils/DynamicContent/DailyDonors2025';
 
 const date = new Date();
 const localeFactory = new LocaleFactoryWpDe();
@@ -61,7 +62,8 @@ app.use( DynamicTextPlugin, {
 	date,
 	formatters,
 	impressionCount,
-	translator
+	translator,
+	lastYearDonors: dailyDonors2025,
 } );
 
 const currencyFormatter = localeFactory.getCurrencyFormatter();
