@@ -26,7 +26,7 @@ import { WindowTimer } from '@src/utils/Timer';
 import { currentCampaignTimePercentage } from '@src/components/ProgressBar/currentCampaignTimePercentage';
 import { LocalStorageCloseTracker } from '@src/utils/LocalCloseTracker';
 import DailyAmounts2025 from '@src/utils/DynamicContent/DailyAmounts2025';
-import { RoundedIntegerDe } from '@src/utils/DynamicContent/formatters/RoundedIntegerDe';
+import { dailyDonors2025 } from '@src/utils/DynamicContent/DailyDonors2025';
 
 const localeFactory = new LocaleFactoryDe();
 const translator = new Translator( messages );
@@ -37,9 +37,7 @@ const impressionCount = new LocalImpressionCount( page.getTracking().keyword, ru
 const tracker = new LegacyTrackerWPORG( mediaWiki, page.getTracking().keyword, eventMappings, runtimeEnvironment );
 const date = new Date();
 const currencyFormatter = localeFactory.getCurrencyFormatter();
-
 const formatters = localeFactory.getFormatters();
-formatters.integer = new RoundedIntegerDe();
 
 const app = createVueApp( BannerConductor, {
 	page,
@@ -66,7 +64,8 @@ app.use( DynamicTextPlugin, {
 	date,
 	formatters: localeFactory.getFormatters(),
 	impressionCount,
-	translator
+	translator,
+	lastYearDonors: dailyDonors2025
 } );
 
 app.provide( 'currencyFormatter', currencyFormatter );

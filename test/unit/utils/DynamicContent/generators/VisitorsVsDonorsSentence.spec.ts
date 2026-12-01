@@ -47,7 +47,7 @@ describe( 'VisitorsVsDonorsSentence', function () {
 			24680,
 		);
 
-		expect( visitorsVsDonorsSentence.getText() ).toEqual( '10-13,000-12,335' );
+		expect( visitorsVsDonorsSentence.getText() ).toEqual( '10-13,000-13,000' );
 	} );
 
 	it( 'returns the correct sentence when there are more donors than last year', function () {

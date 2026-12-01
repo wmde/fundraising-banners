@@ -134,7 +134,7 @@ describe( 'DynamicCampaignText', () => {
 			impressionCount,
 			lastYearDonors
 		);
-		expect( localDynamicCampaignText.visitorsVsDonorsSentence ).toBe( '42-8,000-1,696' );
+		expect( localDynamicCampaignText.visitorsVsDonorsSentence ).toBe( '42-8,000-2,000' );
 	} );
 
 	it( 'Gets the progress bar content', () => {

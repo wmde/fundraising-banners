@@ -29,7 +29,9 @@ const Translations: TranslationMessages = {
 	'visitors-vs-donors-sentence-no-impressions': 'Our fundraising appeal is displayed several million times a day,' +
 		' but currently only {{totalNumberOfDonors}} people have donated.',
 	'visitors-vs-donors-sentence': 'Our fundraising appeal is displayed over {{millionImpressionsPerDay}} million' +
-		' times a day, but currently only {{totalNumberOfDonors}} people have donated.',
+		' times a day, but currently only around {{totalNumberOfDonors}} people have donated.',
+	'visitors-vs-donors-sentence-last-year': 'Our fundraising appeal is displayed over {{millionImpressionsPerDay}} million' +
+		' times a day, but currently only around {{totalNumberOfDonors}} people have donated – that\'s {{fewerDonorsThanLastYear}} fewer than last year.',
 
 	'date-month-1': 'January {{day}}',
 	'date-month-2': 'February {{day}}',
