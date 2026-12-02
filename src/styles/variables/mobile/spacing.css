@@ -9,4 +9,5 @@
 	--space-xl: clamp( 3rem, 2.9031rem + 0.3371vw, 3.375rem );
 	--space-2xl: clamp( 4rem, 3.8708rem + 0.4494vw, 4.5rem );
 	--space-3xl: clamp( 6rem, 5.8062rem + 0.6742vw, 6.75rem );
+	--space-3xs-2xs: clamp( 0.25rem, 0.1692rem + 0.2809vw, 0.5625rem );
 }

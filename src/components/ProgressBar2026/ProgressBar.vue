@@ -1,5 +1,5 @@
 <template>
-	<div class="wmde-b-progress" :class="{ 'wmde-b-progress--visible' : isVisible }" :style="{ '--progress-percentage': progressPercentage + '%' }">
+	<div class="wmde-b-progress" :class="{ 'wmde-b-progress--visible' : isVisible }" :style="{ '--progress-percentage': progressPercentage + '%' }" :data-is-late-campaign="isLateCampaign ? true : null">
 		<div class="wmde-b-progress__text wmde-c-repel" v-if="$slots['left-text'] || $slots['right-text']" aria-hidden="true">
 			<span>
 				<slot name="left-text"/>
@@ -11,12 +11,20 @@
 
 		<div class="wmde-b-progress__bar" aria-hidden="true">
 			<div class="wmde-b-progress__track">
-				<span>
+				<span v-if="!isLateCampaign">
 					<slot name="target-text"/>
 				</span>
 			</div>
 			<div class="wmde-b-progress__fill">
-				<span>
+				<div class="wmde-c-repel" v-if="isLateCampaign" data-nowrap>
+					<span>
+						<slot name="fill-text"/>
+					</span>
+					<span>
+						<slot name="target-text"/>
+					</span>
+				</div>
+				<span v-else>
 					<slot name="fill-text"/>
 				</span>
 			</div>
@@ -32,6 +40,7 @@
 
 interface Props {
 	isVisible: boolean;
+	isLateCampaign?: boolean;
 	progressPercentage: number;
 }
 

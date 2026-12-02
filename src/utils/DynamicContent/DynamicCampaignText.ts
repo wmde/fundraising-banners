@@ -186,7 +186,8 @@ export default class DynamicCampaignText implements DynamicContent {
 				this._translator,
 				this._formatters.currency,
 				this._campaignParameters.isLateProgress,
-				this.dramaText
+				this.dramaText,
+				Math.min( this.getCampaignTimeRange().minutesSinceStart() / this.getCampaignTimeRange().minutesBetweenStartAndEnd() * 100, 100 )
 			);
 		}
 		return this._progressBarContent;

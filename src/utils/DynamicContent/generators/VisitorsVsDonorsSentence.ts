@@ -37,7 +37,7 @@ export class VisitorsVsDonorsSentence implements TextGenerator {
 		return this._translator.translate( messageKey, {
 			millionImpressionsPerDay: this._millionImpressionsPerDay,
 			totalNumberOfDonors: this._integerFormatter.format( Math.ceil( this._projectedNumberOfDonors / 1000 ) * 1000 ),
-			fewerDonorsThanLastYear: this._integerFormatter.format( fewerDonorsThanLastYear ),
+			fewerDonorsThanLastYear: this._integerFormatter.format( Math.ceil( fewerDonorsThanLastYear / 1000 ) * 1000 ),
 		} );
 	}
 }

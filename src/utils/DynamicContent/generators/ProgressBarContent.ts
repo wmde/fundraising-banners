@@ -11,6 +11,7 @@ export class ProgressBarContent implements DynamicProgressBarContent {
 	private readonly _remainingDonationSum: number;
 	private readonly _isLateProgress: boolean;
 	private readonly _dramaText: string;
+	private readonly _percentageThroughCampaign: number;
 
 	public constructor(
 		donationTarget: number,
@@ -20,7 +21,8 @@ export class ProgressBarContent implements DynamicProgressBarContent {
 		translator: Translator,
 		currencyFormatter: Currency,
 		isLateProgress: boolean,
-		dramaText: string
+		dramaText: string,
+		percentageThroughCampaign: number
 	) {
 		this._donationTarget = donationTarget;
 		this._percentageTowardsTarget = percentageTowardsTarget;
@@ -30,10 +32,15 @@ export class ProgressBarContent implements DynamicProgressBarContent {
 		this._currencyFormatter = currencyFormatter;
 		this._isLateProgress = isLateProgress;
 		this._dramaText = dramaText;
+		this._percentageThroughCampaign = percentageThroughCampaign;
 	}
 
 	public get percentageTowardsTarget(): number {
 		return this._percentageTowardsTarget;
+	}
+
+	public get percentageThroughCampaign(): number {
+		return this._percentageThroughCampaign;
 	}
 
 	public get donationTarget(): string {

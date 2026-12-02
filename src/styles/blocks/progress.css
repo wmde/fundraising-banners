@@ -65,3 +65,7 @@
 .wmde-b-progress--visible :is( .wmde-b-progress__bar, .wmde-b-progress__text ) span {
 	opacity: 1;
 }
+
+.wmde-b-progress[ data-is-late-campaign ] .wmde-b-progress__fill > * {
+	flex: 1 1 auto;
+}

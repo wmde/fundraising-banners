@@ -29,7 +29,8 @@ describe( 'DoubleProgressBar.vue', () => {
 				amountDonatedInCents: 4242,
 				amountNeeded: 'amountNeeded',
 				isLateProgress: false,
-				dramaText: 'alarm!'
+				dramaText: 'alarm!',
+				percentageThroughCampaign: 33
 			},
 			visitorsVsDonorsSentence: '',
 			averageDonation: '',

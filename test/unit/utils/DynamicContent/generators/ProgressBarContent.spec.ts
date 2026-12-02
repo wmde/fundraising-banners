@@ -12,11 +12,16 @@ describe( 'ProgressBarContent', function () {
 		new Translator( {} ),
 		new CurrencyEn(),
 		false,
-		'alarm!'
+		'alarm!',
+		42.2222,
 	);
 
 	it( 'should return percentage towards target', function () {
 		expect( progressBarContent.percentageTowardsTarget ).toBe( 33.3333 );
+	} );
+
+	it( 'should return percentage towards campaign end', function () {
+		expect( progressBarContent.percentageThroughCampaign ).toBe( 42.2222 );
 	} );
 
 	it( 'should return donation target sentence', function () {
@@ -40,7 +45,8 @@ describe( 'ProgressBarContent', function () {
 			new Translator( {} ),
 			new CurrencyEn(),
 			true,
-			'alarm!'
+			'alarm!',
+			42.222
 		);
 		expect( farProgressedProgressBarContent.amountDonated ).toBe( '€8.9M' );
 	} );

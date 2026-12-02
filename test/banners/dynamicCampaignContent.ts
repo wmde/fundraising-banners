@@ -23,7 +23,8 @@ export function newDynamicContent(): DynamicContent {
 			amountDonatedInCents: 4242,
 			amountNeeded: 'amountNeeded',
 			isLateProgress: true,
-			dramaText: 'alarm!'
+			dramaText: 'alarm!',
+			percentageThroughCampaign: 33
 		},
 		visitorsVsDonorsSentence: '',
 		averageDonation: '',

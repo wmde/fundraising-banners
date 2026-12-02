@@ -1,5 +1,6 @@
 export interface DynamicProgressBarContent {
 	percentageTowardsTarget: number;
+	percentageThroughCampaign: number;
 	donationTarget: string;
 	donationTargetAmount: string;
 	amountDonated: string;
