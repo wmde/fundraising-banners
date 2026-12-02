@@ -34,14 +34,6 @@
 			<template #target-text>
 				{{ daysLeftSentence }}
 			</template>
-			<template #screen-reader-text>
-				{{
-					$translate(
-						'progress-bar-screen-reader-text',
-						{ current: progressBarContent.amountDonated, target: progressBarContent.donationTargetAmount }
-					)
-				}}
-			</template>
 		</ProgressBar>
 	</div>
 </template>
