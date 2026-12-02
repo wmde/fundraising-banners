@@ -25,6 +25,8 @@ const messages: TranslationMessages = {
 	'skip-link': 'Weiter zum Formular',
 	'form-label': 'Spenden Formular',
 	'form-error': 'Bitte Formular vervollständigen',
+	'progress-today': 'Heute:',
+	'progress-drama': 'Letztes Jahr bereits:',
 };
 
 export default messages;

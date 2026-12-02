@@ -116,7 +116,7 @@
 		</form>
 	</div>
 
-	<form ref="submitForm" :action="formAction" style="display: none;" method="post" target="_blank">
+	<form ref="submitForm" :action="formAction" style="display: none;" method="post">
 		<SubmitValues/>
 	</form>
 </template>
@@ -173,6 +173,7 @@ const secondPageWasSeen = ref<boolean>( false );
 
 watch( step, ( newStep: number ) => {
 	forms.value[ newStep ]?.focus();
+	formModel.freezeAmount.value = newStep === 1;
 } );
 
 const onClick = (): void => {
