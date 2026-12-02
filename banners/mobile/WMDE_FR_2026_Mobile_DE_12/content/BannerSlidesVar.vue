@@ -10,7 +10,7 @@
 
 		<p>Dieses Jahr spenden weniger Menschen, dabei steigen auch unsere Kosten.</p>
 
-		<ProgressBar :is-visible="playLiveText" :daily-amounts="dailyAmounts"/>
+		<ProgressBar :is-visible="playLiveText"/>
 	</KeenSliderSlide>
 
 	<KeenSliderSlide :current-slide="currentSlide" :index="1" class="wmde-b-prose" data-align="centered">
@@ -53,12 +53,10 @@ import KeenSliderSlide from '@src/components/Slider2026/KeenSliderSlide.vue';
 import AnimatedText from '@src/components/AnimatedText2026/AnimatedText.vue';
 import { useLiveDateAndTime } from '@src/components/composables/useLiveDateAndTime';
 import ProgressBar from '../components/DoubleProgressBar.vue';
-import { DailyAmounts } from '@src/utils/DynamicContent/DailyAmounts2025';
 
 interface Props {
 	playLiveText: boolean;
 	currentSlide: number;
-	dailyAmounts: DailyAmounts;
 }
 
 const props = defineProps<Props>();

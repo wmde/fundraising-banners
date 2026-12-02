@@ -25,7 +25,6 @@ import { createFormActions } from '@src/createFormActions';
 import { WindowTimer } from '@src/utils/Timer';
 import { currentCampaignTimePercentage } from '@src/components/ProgressBar/currentCampaignTimePercentage';
 import { LocalStorageCloseTracker } from '@src/utils/LocalCloseTracker';
-import DailyAmounts2025 from '@src/utils/DynamicContent/DailyAmounts2025';
 import { dailyDonors2025 } from '@src/utils/DynamicContent/DailyDonors2025';
 
 const localeFactory = new LocaleFactoryDe();
@@ -37,7 +36,6 @@ const impressionCount = new LocalImpressionCount( page.getTracking().keyword, ru
 const tracker = new LegacyTrackerWPORG( mediaWiki, page.getTracking().keyword, eventMappings, runtimeEnvironment );
 const date = new Date();
 const currencyFormatter = localeFactory.getCurrencyFormatter();
-const formatters = localeFactory.getFormatters();
 
 const app = createVueApp( BannerConductor, {
 	page,
@@ -50,7 +48,6 @@ const app = createVueApp( BannerConductor, {
 		useOfFundsContent: localeFactory.getUseOfFundsLoader().getContent(),
 		pageScroller: new WindowPageScroller(),
 		localCloseTracker: new LocalStorageCloseTracker( 'deMobile', null ),
-		dailyAmounts: new DailyAmounts2025( date, page.getCampaignParameters(), formatters ),
 	},
 	resizeHandler: new WindowResizeHandler(),
 	banner: Banner,

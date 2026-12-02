@@ -15,7 +15,7 @@
 			<template #banner-slider>
 				<KeenSlider :with-navigation="false" :play="slideshowShouldPlay" :interval="7000" :start-delay="3000">
 					<template #slides="{ currentSlide }: any">
-						<BannerSlides :currentSlide="currentSlide" :play-live-text="bannerState === BannerStates.Visible" :daily-amounts="dailyAmounts"/>
+						<BannerSlides :currentSlide="currentSlide" :play-live-text="bannerState === BannerStates.Visible"/>
 					</template>
 				</KeenSlider>
 			</template>
@@ -31,7 +31,7 @@
 			:is-visible="contentState === ContentStates.FullPage"
 		>
 			<template #banner-text>
-				<BannerText :play-live-text="contentState === ContentStates.FullPage" :daily-amounts="dailyAmounts"/>
+				<BannerText :play-live-text="contentState === ContentStates.FullPage"/>
 			</template>
 
 			<template #donation-form>
@@ -91,7 +91,6 @@ import HeartIcon from '@src/components/Icons/HeartIcon.vue';
 import { useDynamicAmounts } from '@src/components/composables/useDynamicAmounts';
 import { DonationFormItems } from '@src/utils/FormItemsBuilder/DonationFormItems';
 import { LocalCloseTracker } from '@src/utils/LocalCloseTracker';
-import { DailyAmounts } from '@src/utils/DynamicContent/DailyAmounts2025';
 
 enum ContentStates {
 	Mini = 'wmde-b-mobile-banner--mini',
@@ -103,7 +102,6 @@ interface Props {
 	useOfFundsContent: useOfFundsContentInterface;
 	pageScroller: PageScroller;
 	localCloseTracker: LocalCloseTracker;
-	dailyAmounts: DailyAmounts;
 }
 
 const props = defineProps<Props>();

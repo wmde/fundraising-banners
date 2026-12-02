@@ -16,7 +16,7 @@
 			Dann entscheiden Sie sich, eine der seltenen Ausnahmen zu sein, und geben Sie etwas zurück.
 			<strong> Vielen Dank!</strong>
 		</p>
-		<ProgressBar :is-visible="playLiveText" :daily-amounts="dailyAmounts"/>
+		<ProgressBar :is-visible="playLiveText"/>
 	</div>
 </template>
 
@@ -26,11 +26,9 @@ import { inject, onMounted, onUnmounted, watch } from 'vue';
 import { useLiveDateAndTime } from '@src/components/composables/useLiveDateAndTime';
 import AnimatedText from '@src/components/AnimatedText2026/AnimatedText.vue';
 import ProgressBar from '../components/DoubleProgressBar.vue';
-import { DailyAmounts } from '@src/utils/DynamicContent/DailyAmounts2025';
 
 interface Props {
 	playLiveText: boolean;
-	dailyAmounts: DailyAmounts;
 }
 
 const props = defineProps<Props>();
