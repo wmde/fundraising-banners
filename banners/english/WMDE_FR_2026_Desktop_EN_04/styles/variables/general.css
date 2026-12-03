@@ -6,8 +6,5 @@
 	--form-grid-gap: var( --space-2xs );
 	--form-font-weight: var( --font-normal );
 	--prose-padding: var( --space-l );
-
-	.wmde-banner-info-icon {
-		margin-right: 5px;
-	}
+	--message-text-font-size: clamp( 0.875rem, 0.55rem + 0.4vw, 1rem );
 }
