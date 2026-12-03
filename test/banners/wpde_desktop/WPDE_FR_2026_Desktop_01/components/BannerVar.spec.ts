@@ -22,6 +22,7 @@ import { BannerSubmitEvent } from '@src/tracking/events/BannerSubmitEvent';
 import { FormStepShownEvent } from '@src/tracking/events/FormStepShownEvent';
 import { DonationFormItems } from '@src/utils/FormItemsBuilder/DonationFormItems';
 import { Translator } from '@src/Translator';
+import { DailyAmounts } from '@src/utils/DynamicContent/DailyAmounts2025';
 
 const formModel = useFormModel();
 let tracker: Tracker;
@@ -29,6 +30,14 @@ const translator = ( key: string ): string => key;
 
 const widthForLargeScreen = 1301;
 const widthForSmallScreen = 1300;
+
+const dailyAmounts: DailyAmounts = {
+	formattedDifference: function (): string {
+		return '42 €';
+	},
+	formattedCurrent: '4.2m €',
+	progressPercentage: 66,
+};
 
 describe( 'WPDE_FR_2026_Desktop_01_var', () => {
 
@@ -64,7 +73,8 @@ describe( 'WPDE_FR_2026_Desktop_01_var', () => {
 			attachTo: document.body,
 			props: {
 				bannerState: BannerStates.Pending,
-				useOfFundsContent
+				useOfFundsContent,
+				dailyAmounts,
 			},
 			global: {
 				mocks: {
@@ -113,8 +123,10 @@ describe( 'WPDE_FR_2026_Desktop_01_var', () => {
 			submitButton: () => wrapper.find( '.wmde-b-donation-form form:first-child > button' ),
 			onceButton: () => wrapper.find( '.wmde-b-donation-form form:last-child .wmde-b-button:first-child' ),
 			yearlyButton: () => wrapper.find( '.wmde-b-donation-form form:last-child .wmde-b-button:last-child' ),
+			progressBar: () => wrapper.find( '.wmde-b-progress' ),
 			progressBarTrack: () => wrapper.find( '.wmde-b-progress__track' ),
 			progressBarFill: () => wrapper.find( '.wmde-b-progress__fill' ),
+			progressBarDramaText: () => wrapper.find( '.wmde-b-progress__drama-text' ),
 		};
 		wrapperCache = wrapper;
 		return { wrapper, bannerElements };
@@ -242,8 +254,20 @@ describe( 'WPDE_FR_2026_Desktop_01_var', () => {
 		it( 'shows current amount and target in the progress bar', async () => {
 			const { bannerElements } = getWrapper();
 
-			expect( bannerElements.progressBarFill().text() ).toStrictEqual( 'amountDonated' );
+			expect( bannerElements.progressBarFill().text() ).toStrictEqual( 'progress-today amountDonated' );
 			expect( bannerElements.progressBarTrack().text() ).toStrictEqual( 'donationTargetAmount' );
+		} );
+
+		it( 'shows drama elements in the progress bar', async () => {
+			const { bannerElements } = getWrapper();
+
+			expect( bannerElements.progressBarDramaText().text() ).toStrictEqual( 'progress-drama 4.2m €' );
+		} );
+
+		it( 'passes the progress to the progress bar', async () => {
+			const { bannerElements } = getWrapper();
+
+			expect( bannerElements.progressBar().attributes( 'style' ) ).toStrictEqual( '--progress-percentage: 42%; --drama-percentage: 66%;' );
 		} );
 	} );
 
