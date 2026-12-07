@@ -21,6 +21,7 @@
 
 /* Local Blocks */
 @import 'blocks/donation-form.css';
+@import 'blocks/double-progress.css';
 @import 'blocks/mini-banner.css';
 @import 'blocks/mobile-banner.css';
 @import 'blocks/modal-banner.css';
@@ -29,13 +30,13 @@
 @import '@src/styles/blocks/button.css';
 @import '@src/styles/blocks/callout.css';
 @import '@src/styles/blocks/content-copier.css';
-@import '@src/styles/blocks/drama-progress-mobile.css';
 @import '@src/styles/blocks/field-container.css';
 @import '@src/styles/blocks/form-field-button.css';
 @import '@src/styles/blocks/icon-text.css';
 @import '@src/styles/blocks/lined-heading.css';
 @import '@src/styles/blocks/modal.css';
 @import '@src/styles/blocks/nav-button.css';
+@import '@src/styles/blocks/progress.css';
 @import '@src/styles/blocks/prose.css';
 @import '@src/styles/blocks/slider.css';
 @import '@src/styles/blocks/soft-close.css';

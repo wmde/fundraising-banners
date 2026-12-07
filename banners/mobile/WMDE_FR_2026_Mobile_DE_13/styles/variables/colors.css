@@ -74,12 +74,9 @@
 	--color-callout-error-border: var( --color-red-600 );
 	--color-callout-error-background: var( --color-red-100 );
 
-	--progress-track-border-color: var( --color-yellow );
 	--progress-track-background: var( --color-green-550 );
-	--progress-fill-background: var( --color-yellow );
-	--progress-drama-fill-background: var( --color-red-600 );
-	--progress-drama-fill-background-image: url( 'data:image/svg+xml,<svg width="256" height="256" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path stroke="none" fill="%23da9000" d="M208 0 L256 0 256 48 48 256 0 256 0 208 208 0 M256 80 L256 176 176 256 80 256 256 80 M256 208 L256 256 208 256 256 208 M0 176 L0 80 80 0 176 0 0 176 M0 48 L0 0 48 0 0 48"/></svg>' );
-	--progress-line-color: var( --color-white );
+	--progress-fill-background: var( --color-orange );
+	--progress-time-fill-background: var( --color-blue );
 
 	--soft-close-countdown: var( --color-blue );
 	--soft-close-background: var( --color-white );

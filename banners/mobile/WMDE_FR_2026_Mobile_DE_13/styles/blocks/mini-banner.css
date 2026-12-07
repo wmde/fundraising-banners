@@ -31,6 +31,8 @@
 }
 
 .wmde-b-mini-banner__content {
+	--flow-space: var( --space-3xs );
+
 	flex: 1 1 auto;
 	height: auto;
 	display: flex;

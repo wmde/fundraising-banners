@@ -1,10 +1,10 @@
 import { createVueApp } from '@src/createVueApp';
 
-import './styles_var/styles.css';
+import './styles/styles.css';
 import './styles/use-of-funds.scss';
 
 import BannerConductor from '@src/components/BannerConductor/BannerConductor.vue';
-import Banner from './components/BannerVar.vue';
+import Banner from './components/BannerCtrl.vue';
 import { UrlRuntimeEnvironment } from '@src/utils/RuntimeEnvironment';
 import { WindowResizeHandler } from '@src/utils/ResizeHandler';
 import PageWPORG from '@src/page/PageWPORG';

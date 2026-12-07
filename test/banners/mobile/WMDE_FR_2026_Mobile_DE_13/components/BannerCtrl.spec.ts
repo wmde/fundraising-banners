@@ -144,9 +144,11 @@ describe( 'WMDE_FR_2026_Mobile_DE_13_ctrl', () => {
 			submitButton: () => wrapper.find( '.wmde-b-donation-form .keen-slider__slide:nth-child(1) form > button' ),
 			onceButton: () => wrapper.find( '.wmde-b-donation-form .keen-slider__slide:nth-child(2) form .wmde-b-button:first-child' ),
 			yearlyButton: () => wrapper.find( '.wmde-b-donation-form .keen-slider__slide:nth-child(2) form .wmde-b-button:last-child' ),
-			progressBar: () => wrapper.find( '.wmde-b-progress' ),
-			progressBarCurrent: () => wrapper.find( '.wmde-b-progress__current-text' ),
-			progressBarDramaText: () => wrapper.find( '.wmde-b-progress__drama-text' ),
+			progressBar: () => wrapper.find( '.wmde-b-double-progress .wmde-b-progress:first-child' ),
+			daysLeftBar: () => wrapper.find( '.wmde-b-double-progress .wmde-b-progress:last-child' ),
+			progressBarCurrent: () => wrapper.find( '.wmde-b-double-progress .wmde-b-progress:first-child .wmde-b-progress__fill > :last-child' ),
+			progressBarTarget: () => wrapper.find( '.wmde-b-double-progress .wmde-b-progress:first-child .wmde-b-progress__text > :last-child' ),
+			progressBarDaysLeft: () => wrapper.find( '.wmde-b-double-progress .wmde-b-progress:last-child .wmde-b-progress__fill > :last-child' ),
 		};
 		wrapperCache = wrapper;
 		return { wrapper, bannerElements };
@@ -587,19 +589,21 @@ describe( 'WMDE_FR_2026_Mobile_DE_13_ctrl', () => {
 		it( 'shows current amount and target in the progress bar', async () => {
 			const { bannerElements } = getWrapper();
 
-			expect( bannerElements.progressBarCurrent().text() ).toStrictEqual( 'progress-today amountDonated' );
+			expect( bannerElements.progressBarCurrent().text() ).toStrictEqual( 'amountNeededamountNeeded' );
+			expect( bannerElements.progressBarTarget().text() ).toStrictEqual( 'donationTargetAmount' );
 		} );
 
-		it( 'shows drama elements in the progress bar', async () => {
+		it( 'shows the time left', async () => {
 			const { bannerElements } = getWrapper();
 
-			expect( bannerElements.progressBarDramaText().text() ).toStrictEqual( 'progress-dramaprogress-drama-short 4.2m €' );
+			expect( bannerElements.progressBarDaysLeft().text() ).toStrictEqual( 'daysLeftSentence' );
 		} );
 
-		it( 'passes the progress to the progress bar', async () => {
+		it( 'passes the progress to the progress bars', async () => {
 			const { bannerElements } = getWrapper();
 
-			expect( bannerElements.progressBar().attributes( 'style' ) ).toStrictEqual( '--progress-percentage: 42%; --drama-percentage: 66%;' );
+			expect( bannerElements.progressBar().attributes( 'style' ) ).toStrictEqual( '--progress-percentage: 42%;' );
+			expect( bannerElements.daysLeftBar().attributes( 'style' ) ).toStrictEqual( '--progress-percentage: 33%;' );
 		} );
 	} );
 
