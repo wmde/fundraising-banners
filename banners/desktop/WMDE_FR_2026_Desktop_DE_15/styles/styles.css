@@ -21,11 +21,14 @@
 @import '@src/styles/compositions/form-grid.css';
 @import '@src/styles/compositions/repel.css';
 
-/* Blocks */
+/* Local Blocks */
+@import 'blocks/double-progress.css';
+
+/* Global Blocks */
 @import '@src/styles/blocks/button.css';
 @import '@src/styles/blocks/callout.css';
 @import '@src/styles/blocks/content-copier.css';
-@import '@src/styles/blocks/drama-progress.css';
+@import '@src/styles/blocks/progress.css';
 @import '@src/styles/blocks/footer.css';
 @import '@src/styles/blocks/field-container.css';
 @import '@src/styles/blocks/form-field.css';
@@ -38,7 +41,7 @@
 @import '@src/styles/blocks/soft-close.css';
 @import '@src/styles/blocks/stacker.css';
 @import '@src/styles/blocks/text-radio.css';
-@import 'blocks/donation-form_var.css';
+@import 'blocks/donation-form.css';
 @import 'blocks/upsell-modal.css';
 
 .wmde-c-desktop-banner__message {

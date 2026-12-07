@@ -1,25 +1,12 @@
 .wmde-b-donation-form {
-	height: 100%;
-}
+	--flow-space: var( --space-3xs );
 
-.wmde-b-donation-form__step {
 	display: flex;
 	flex-direction: column;
-	justify-content: var( --content-alignment, flex-start );
+	justify-content: space-between;
 	gap: var( --space-2xs );
 	text-wrap: balance;
-}
-
-.wmde-b-donation-form__step:first-child {
-	--flow-space: var( --space-3xs );
-}
-
-.wmde-b-donation-form__step[ data-vertical-alignment='space' ] {
-	--content-alignment: space-between;
-}
-
-.wmde-b-donation-form__step[ data-vertical-alignment='center' ] {
-	--content-alignment: center;
+	height: 100%;
 }
 
 .wmde-b-donation-form__grid {
@@ -37,9 +24,4 @@
 .wmde-b-donation-form__error:focus {
 	outline: 2px solid var( --color-error );
 	outline-offset: 5px;
-}
-
-.wmde-b-donation-form h2,
-.wmde-b-donation-form p {
-	font-size: var( --type-step-00 );
 }
