@@ -2,12 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, Mock, vi, vitest } from 'v
 import type { VueWrapper } from '@vue/test-utils';
 import { mount } from '@vue/test-utils';
 import Banner from '@banners/mobile/WMDE_FR_2026_Mobile_DE_13/components/BannerCtrl.vue';
+import { createFormItems } from '@banners/mobile/WMDE_FR_2026_Mobile_DE_13/form_items';
 import { BannerStates } from '@src/components/BannerConductor/StateMachine/BannerStates';
 import type { PageScroller } from '@src/utils/PageScroller/PageScroller';
 import { useOfFundsContent } from '@test/banners/useOfFundsContent';
 import { newDynamicContent } from '@test/banners/dynamicCampaignContent';
 import { CurrencyDe } from '@src/utils/DynamicContent/formatters/CurrencyDe';
-import { createFormItems } from '@banners/mobile/WMDE_FR_2026_Mobile_DE_13/form_items';
 import { useFormModel } from '@src/components/composables/useFormModel';
 import { resetFormModel } from '@test/resetFormModel';
 import type { DynamicContent } from '@src/utils/DynamicContent/DynamicContent';
