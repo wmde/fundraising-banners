@@ -159,7 +159,7 @@ const onHideFundsModal = (): void => {
 	}
 
 	if ( contentState.value === ContentStates.FullPage ) {
-		props.pageScroller.scrollIntoView( '.wmde-banner-form' );
+		props.pageScroller.scrollIntoView( '#wmde-banner-form' );
 	}
 };
 
@@ -179,7 +179,7 @@ const onFundsModalCallToAction = (): void => {
 		onshowFullPageBanner();
 	}
 
-	props.pageScroller.scrollIntoView( '.wmde-banner-form' );
+	props.pageScroller.scrollIntoView( '#wmde-banner-form' );
 };
 
 </script>
