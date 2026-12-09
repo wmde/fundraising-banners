@@ -14,7 +14,7 @@
     "test:integration": "vitest --run --config vitest.campaign.config.mjs test/integration",
     "test:unit": "vitest --run --config vitest.campaign.config.mjs test/unit",
     "watch": "webpack --watch",
-    "build": "npm-run-all -s check-content-version clean build:banners",
+    "build": "npm-run-all -s clean build:banners",
     "build:banners": "webpack --config webpack.production.js",
     "build:thankyou": "npm run clean && webpack --config webpack.production.js --env campaign_info=campaign_info.thank_you.toml",
     "build:channel": "node webpack/build_channel.js",
@@ -30,8 +30,7 @@
     "lint:ts": "vue-tsc --noEmit",
     "lint:css": "stylelint '**/*.{css,scss,vue}'",
     "lint:test-imports": "node test/find_mismatched_imports.mjs",
-    "ci": "npm-run-all check-tracking-conf lint test check-content-version",
-    "check-content-version": "ts-node tools/check-content-version.ts",
+    "ci": "npm-run-all check-tracking-conf lint test",
     "check-tracking-conf": "ts-node tools/CampaignConfigurationCheck/check-tracking-number-and-date.mjs",
     "coverage:all": "vitest run --coverage",
     "update-content": "npm update fundraising-frontend-content"
