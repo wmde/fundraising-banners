@@ -47,8 +47,10 @@
 
 	--headline-line-color: var( --color-red-600 );
 
-	--progress-track-border-color: var( --color-red-600 );
 	--progress-fill-background: var( --color-red-600 );
+	--progress-track-background: var( --color-red-100 );
+	--progress-time-fill-background: #14213d;
+	--progress-time-track-background: #dde4e9;
 	--progress-fill-color: var( --color-white );
 
 	--title-arrows-color: var( --color-blue-400 );
@@ -75,6 +77,10 @@
 
 	--color-error: var( --color-red-200 );
 	--color-callout-error-background: var( --color-grey-900 );
+
+	--progress-track-background: #4e4646;
+	--progress-time-fill-background: var( --color-blue-400 );
+	--progress-time-track-background: #353c4a;
 }
 
 @media ( prefers-color-scheme: dark ) {
@@ -99,5 +105,9 @@
 
 		--color-error: var( --color-red-200 );
 		--color-callout-error-background: var( --color-grey-900 );
+
+		--progress-track-background: #4e4646;
+		--progress-time-fill-background: var( --color-blue-400 );
+		--progress-time-track-background: #353c4a;
 	}
 }
