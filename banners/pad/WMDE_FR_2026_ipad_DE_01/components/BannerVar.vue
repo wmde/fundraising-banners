@@ -29,7 +29,7 @@
 					<BannerText/>
 				</div>
 
-				<ProgressBar :is-visible="bannerState === BannerStates.Visible"/>
+				<ProgressBar :is-visible="bannerState === BannerStates.Visible" :daily-amounts="dailyAmounts"/>
 
 			</div>
 		</div>
@@ -42,7 +42,7 @@
 		</header>
 
 		<div class="wmde-c-desktop-banner__form wmde-c-flow wmde-b-donation-form__wrapper">
-			<DonationForm ref="donationForm" @form-interaction="onFormInteraction" @submit="$emit( 'bannerSubmitted' )"/>
+			<DonationForm ref="donationForm" @form-interaction="onFormInteraction"/>
 		</div>
 
 		<footer role="none" class="wmde-c-desktop-banner__footer-left wmde-c-cluster wmde-b-footer">
@@ -88,6 +88,7 @@ import ContentCopier from '@src/components/ContentCopier/ContentCopier.vue';
 import TickIcon from '@src/components/Icons/TickIcon.vue';
 import DonationForm from './DonationFormVar.vue';
 import ProgressBar from './ProgressBar.vue';
+import { DailyAmounts } from '@src/utils/DynamicContent/DailyAmounts2025';
 
 enum ContentStates {
 	Main = 'wmde-banner__content--main',
@@ -96,11 +97,12 @@ enum ContentStates {
 interface Props {
 	bannerState: BannerStates;
 	useOfFundsContent: useOfFundsContentInterface;
+	dailyAmounts: DailyAmounts;
 }
 
 const props = defineProps<Props>();
 
-const emit = defineEmits( [ 'bannerClosed', 'bannerSubmitted', 'bannerContentChanged', 'modalOpened', 'modalClosed' ] );
+const emit = defineEmits( [ 'bannerClosed', 'bannerContentChanged', 'modalOpened', 'modalClosed' ] );
 
 const donationForm = ref<any>( null );
 const isFundsModalVisible = ref<boolean>( false );
