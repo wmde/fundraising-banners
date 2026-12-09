@@ -28,7 +28,7 @@
 					<BannerText :banner-state="bannerState"/>
 				</div>
 
-				<ProgressBar :is-visible="bannerState === BannerStates.Visible"/>
+				<ProgressBar :is-visible="bannerState === BannerStates.Visible" :daily-amounts="dailyAmounts"/>
 			</div>
 		</div>
 
@@ -96,6 +96,7 @@ import DonationForm from './DonationForm.vue';
 import ProgressBar from './ProgressBar.vue';
 import SetAlreadyDonatedCookieImage from '@src/components/SetWPDECookieImage/SetAlreadyDonatedCookieImage.vue';
 import SetCookieImage from '@src/components/SetWPDECookieImage/SetCookieImage.vue';
+import { DailyAmounts } from '@src/utils/DynamicContent/DailyAmounts2025';
 
 enum ContentStates {
 	Main = 'wmde-banner__content--main',
@@ -104,6 +105,7 @@ enum ContentStates {
 interface Props {
 	bannerState: BannerStates;
 	useOfFundsContent: useOfFundsContentInterface;
+	dailyAmounts: DailyAmounts;
 }
 
 const props = defineProps<Props>();

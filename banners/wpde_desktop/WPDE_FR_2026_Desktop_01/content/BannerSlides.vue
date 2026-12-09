@@ -4,12 +4,13 @@
 			{{ campaignDaySentence }} Wikipedia wird durch Spenden von durchschnittlich {{ averageDonation }} finanziert, aber 99&nbsp;% der
 			Lesenden spenden nicht. <strong>Wenn alle, die das jetzt lesen, einen kleinen Beitrag leisten, wäre unser
 				Spendenziel bereits heute erreicht.</strong>
+			Schon der Preis einer Tasse Kaffee würde genügen.
 		</p>
 	</KeenSliderSlide>
 	<KeenSliderSlide :current-slide="currentSlide" :index="1" class="wmde-b-prose" data-align="centered">
 		<p>
-			Menschen spenden aus einem einfachen Grund – weil Wikipedia nützlich ist.
-			Schon der Preis einer Tasse Kaffee würde genügen.
+			Dieses Jahr spenden jedoch weniger Menschen als sonst, dabei steigen auch unsere Kosten.
+			Die meisten Menschen spenden, weil sie Wikipedia nützlich finden und einen kostenfreien Zugang zu Wissen für alle unbedingt erhalten möchten.
 			<AnimatedText :is-visible="currentSlide === 1">{{ visitorsVsDonorsSentence }}</AnimatedText>
 		</p>
 	</KeenSliderSlide>
