@@ -1,63 +1,60 @@
 .wmde-banner {
 	--color-white: #ffffff;
-	--color-black: #000000;
+	--color-black: #111111;
 
-	--color-grey-100: #eaecf0;
-	--color-grey-200: #c8ccd1;
-	--color-grey-400: #54595d;
-	--color-grey-800: #37383a;
-	--color-grey-900: #202122;
+	--color-yellow: #ffde4b;
+	--color-cream: #fff6cc;
+	--color-blue: #0057b8;
+	--color-lightgrey: #565656;
 
-	--color-orange: #da9000;
-	--color-red-100: #ffe8e8;
-	--color-red-200: #ff8888;
-	--color-red-600: #990a00;
-	--color-yellow: #ffcc33;
-	--color-blue: #3366cc;
-	--color-green-20: #eaf0ec;
-	--color-green-100: #dcf3ec;
-	--color-green-200: #b3cec7;
-	--color-green-400: #6e9e00;
-	--color-green-500: #1d865b;
-	--color-green-550: #1a7853;
-
-	--purple-300: #ebe2fc;
-	--purple-500: #6b4ba1;
+	/* night mode */
+	--color-brown: #6b6551;
+	--color-grey: #3d3d3d;
+	--color-lightblue: #7fb2ff;
 
 	--banner-shadow: 0 3px 0.6em rgb( 60 60 60 / 40% );
 	--font-color: var( --color-black );
+	--banner-color: var( --color-black );
 
-	--info-icon-background: var( --color-green-500 );
-	--info-icon-color: var( --color-white );
+	--info-icon-background: var( --color-black );
+	--info-icon-color: var( --color-yellow );
 
 	--mini-background: var( --color-white );
-	--mini-content-background: var( --color-green-500 );
-	--mini-color: var( --color-white );
-	--headline-line-color: var( --color-yellow );
-	--animated-text-background: linear-gradient( 270deg, transparent 0%, transparent 50%, var( --color-red-600 ) 50%, var( --color-red-600 ) 100% );
-	--slider-pagination-background: var( --color-grey-200 );
-	--slider-pagination-background-active: var( --color-white );
+	--mini-content-background: var( --color-yellow );
+	--mini-color: var( --color-black );
+	--mini-border-color: var( --color-black );
+	--headline-line-color: var( --color-black );
+	/* TODO somehow fix the text foreground color here (but only in the part that the animation already reached)
+	--animated-text-background: linear-gradient( 270deg, transparent 0%, transparent 50%, var( --color-blue ) 50%, var( --color-blue ) 100% );
+	--slider-pagination-background: rgb( from var( --color-black ) r g b / 25% );
+	--slider-pagination-background-active: var( --color-black );
 
 	--modal-background: var( --color-white );
-	--modal-content-background: var( --color-green-500 );
-	--modal-content-color: var( --color-white );
+	--modal-content-background: var( --color-yellow );
+	--modal-content-color: var( --color-black );
+	/* TODO unused?
 	--modal-separator-background: var( --color-blue );
 	--modal-separator-color: var( --color-white );
+	*/
 
-	--button-background: var( --color-orange );
+	--button-background: var( --color-black );
 	--button-background-secondary: var( --color-blue );
-	--button-background-teritary: var( --color-yellow );
-	--button-color: var( --color-white );
+	--button-background-teritary: var( --color-blue );
+	--button-color: var( --color-yellow );
 	--button-color-secondary: var( --color-white );
-	--button-color-teritary: var( --color-black );
+	--button-color-teritary: var( --color-white );
 
-	--form-background: var( --color-green-100 );
+	--form-background: var( --color-cream );
+	/* TODO unused?
 	--form-color: var( --color-black );
 	--form-back-background: var( --color-green-200 );
-	--form-field-border: var( --color-grey-200 );
+	*/
+	--form-field-border: var( --color-lightgrey );
 	--form-field-background: var( --color-white );
+	/* TODO unused?
 	--form-field-color: var( --color-black );
-	--form-field-border-hover: var( --color-green-400 );
+	*/
+	--form-field-border-hover: var( --color-green-400 ); /* TODO these five */
 	--form-field-background-hover: var( --color-grey-100 );
 	--form-field-border-active: var( --color-green-400 );
 	--form-field-background-active: var( --color-green-500 );
@@ -66,20 +63,26 @@
 	--content-copier-font-size: var( --type-step-000 );
 	--content-copier-copied-background: var( --color-yellow );
 
-	--color-callout: var( --purple-500 );
+	--color-callout: var( --color-yellow );
 	--color-callout-border: var( --purple-300 );
-	--color-callout-background: var( --purple-300 );
+	--color-callout-background: var( --color-black );
+	--heart-icon-fill: var( --color-blue );
 
-	--color-error: var( --color-red-600 );
+	--color-error: var( --color-red-600 ); /* TODO these three */
 	--color-callout-error-border: var( --color-red-600 );
 	--color-callout-error-background: var( --color-red-100 );
 
-	--progress-track-background: var( --color-green-550 );
-	--progress-fill-background: var( --color-orange );
+	--progress-track-background: var( --color-white );
+	--progress-fill-background: var( --color-black );
+	--progress-fill-color: var( --color-yellow );
 	--progress-time-fill-background: var( --color-blue );
+	--progress-time-fill-color: var( --color-white );
+	--progress-track-border-color: var( --color-black );
 
+	/* TODO unused?
 	--soft-close-countdown: var( --color-blue );
 	--soft-close-background: var( --color-white );
+	*/
 }
 
 .skin-theme-clientpref-night .wmde-banner {

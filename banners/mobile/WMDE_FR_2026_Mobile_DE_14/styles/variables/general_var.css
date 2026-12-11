@@ -18,5 +18,7 @@
 	--progress-min-width: 0%;
 	--progress-padding: 0;
 	--progress-bar-padding: 0.4rem;
-	--progress-track-border-width: 0;
+	--progress-track-border-width: 2px;
+
+	--mini-border-width: 4px;
 }
