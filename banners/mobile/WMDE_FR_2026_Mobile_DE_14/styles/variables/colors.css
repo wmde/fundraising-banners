@@ -35,6 +35,7 @@
 	--mini-color: var( --color-white );
 	--headline-line-color: var( --color-yellow );
 	--animated-text-background: linear-gradient( 270deg, transparent 0%, transparent 50%, var( --color-red-600 ) 50%, var( --color-red-600 ) 100% );
+	--animated-text-color: var( --color-white );
 	--slider-pagination-background: var( --color-grey-200 );
 	--slider-pagination-background-active: var( --color-white );
 
