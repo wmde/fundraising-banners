@@ -1,6 +1,7 @@
 <template>
 	<p>
 		Vielleicht kommen wir gerade ungelegen, aber dennoch: Klicken Sie jetzt bitte nicht weg!
+		Da weniger Menschen als früher Wikipedia nutzen, ist Ihr Engagement heute umso wichtiger.
 		Kein Konzern oder Milliardär finanziert das Projekt, sondern eine gemeinnützige Organisation.
 		Am heutigen {{ currentDayName }}, den {{ currentDate }}, bitten wir Sie daher, die Unabhängigkeit von Wikipedia zu unterstützen.
 		{{ campaignDaySentence }}

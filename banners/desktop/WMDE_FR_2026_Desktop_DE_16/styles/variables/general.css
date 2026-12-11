@@ -5,7 +5,10 @@
 	--form-grid-gap: var( --space-2xs ) var( --gutter );
 	--prose-padding: var( --space-l );
 	--text-padding: var( --space-xs );
+
+	/* @link https://utopia.fyi/type/calculator/?c=1300,14,1.2,1800,16,1.25,0,0, */
 	--message-text-font-size: clamp( 0.875rem, 0.55rem + 0.4vw, 1rem );
+
 	--progress-padding: 0;
 	--progress-height: 1.6rem;
 }
