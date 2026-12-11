@@ -1,0 +1,140 @@
+.wmde-banner {
+	--color-white: #ffffff;
+	--color-black: #111111;
+
+	--color-yellow: #ffde4b;
+	--color-cream: #fff6cc;
+	--color-blue: #0057b8;
+	--color-lightgrey: #565656;
+
+	/* night mode */
+	--color-brown: #6b6551;
+	--color-grey: #3d3d3d;
+	--color-lightblue: #7fb2ff;
+
+	--banner-shadow: 0 3px 0.6em rgb( 60 60 60 / 40% );
+	--font-color: var( --color-black );
+	--banner-color: var( --color-black );
+
+	--info-icon-background: var( --color-black );
+	--info-icon-color: var( --color-yellow );
+
+	--mini-background: var( --color-white );
+	--mini-content-background: var( --color-yellow );
+	--mini-color: var( --color-black );
+	--mini-border-color: var( --color-black );
+	--headline-line-color: var( --color-black );
+	/* TODO somehow fix the text foreground color here (but only in the part that the animation already reached)
+	--animated-text-background: linear-gradient( 270deg, transparent 0%, transparent 50%, var( --color-blue ) 50%, var( --color-blue ) 100% );
+	--slider-pagination-background: rgb( from var( --color-black ) r g b / 25% );
+	--slider-pagination-background-active: var( --color-black );
+
+	--modal-background: var( --color-white );
+	--modal-content-background: var( --color-yellow );
+	--modal-content-color: var( --color-black );
+	/* TODO unused?
+	--modal-separator-background: var( --color-blue );
+	--modal-separator-color: var( --color-white );
+	*/
+
+	--button-background: var( --color-black );
+	--button-background-secondary: var( --color-blue );
+	--button-background-teritary: var( --color-blue );
+	--button-color: var( --color-yellow );
+	--button-color-secondary: var( --color-white );
+	--button-color-teritary: var( --color-white );
+
+	--form-background: var( --color-cream );
+	/* TODO unused?
+	--form-color: var( --color-black );
+	--form-back-background: var( --color-green-200 );
+	*/
+	--form-field-border: var( --color-lightgrey );
+	--form-field-background: var( --color-white );
+	/* TODO unused?
+	--form-field-color: var( --color-black );
+	*/
+	--form-field-border-hover: var( --color-green-400 ); /* TODO these five */
+	--form-field-background-hover: var( --color-grey-100 );
+	--form-field-border-active: var( --color-green-400 );
+	--form-field-background-active: var( --color-green-500 );
+	--form-field-color-active: var( --color-white );
+
+	--content-copier-font-size: var( --type-step-000 );
+	--content-copier-copied-background: var( --color-yellow );
+
+	--color-callout: var( --color-yellow );
+	--color-callout-border: var( --purple-300 );
+	--color-callout-background: var( --color-black );
+	--heart-icon-fill: var( --color-blue );
+
+	--color-error: var( --color-red-600 ); /* TODO these three */
+	--color-callout-error-border: var( --color-red-600 );
+	--color-callout-error-background: var( --color-red-100 );
+
+	--progress-track-background: var( --color-white );
+	--progress-fill-background: var( --color-black );
+	--progress-fill-color: var( --color-yellow );
+	--progress-time-fill-background: var( --color-blue );
+	--progress-time-fill-color: var( --color-white );
+	--progress-track-border-color: var( --color-black );
+
+	/* TODO unused?
+	--soft-close-countdown: var( --color-blue );
+	--soft-close-background: var( --color-white );
+	*/
+}
+
+.skin-theme-clientpref-night .wmde-banner {
+	--color-green-400: #6e9e00;
+	--color-green-450: #299168;
+	--color-green-500: #1a8559;
+	--color-green-600: #145a3f;
+
+	--mini-background: var( --color-grey-900 );
+	--modal-background: var( --color-grey-900 );
+
+	--form-back-background: var( --color-green-500 );
+	--nav-hover-background: var( --color-grey-800 );
+	--form-background: var( --color-green-600 );
+	--form-field-background: var( --color-green-500 );
+	--form-field-background-hover: var( --color-green-450 );
+	--form-field-border: var( --color-green-450 );
+	--form-field-border-hover: var( --color-green-400 );
+	--form-field-color: var( --color-white );
+	--form-field-background-active: var( --color-blue );
+	--form-field-border-active: var( --color-blue );
+
+	--color-error: var( --color-yellow );
+	--color-callout-error: var( --color-black );
+	--color-callout-error-background: var( --color-yellow );
+	--color-callout-error-border: var( --color-yellow );
+}
+
+@media ( prefers-color-scheme: dark ) {
+	.skin-theme-clientpref-os .wmde-banner {
+		--color-green-400: #6e9e00;
+		--color-green-450: #299168;
+		--color-green-500: #1a8559;
+		--color-green-600: #145a3f;
+
+		--mini-background: var( --color-grey-900 );
+		--modal-background: var( --color-grey-900 );
+
+		--form-back-background: var( --color-green-500 );
+		--nav-hover-background: var( --color-grey-800 );
+		--form-background: var( --color-green-600 );
+		--form-field-background: var( --color-green-500 );
+		--form-field-background-hover: var( --color-green-450 );
+		--form-field-border: var( --color-green-450 );
+		--form-field-border-hover: var( --color-green-400 );
+		--form-field-color: var( --color-white );
+		--form-field-background-active: var( --color-blue );
+		--form-field-border-active: var( --color-blue );
+
+		--color-error: var( --color-yellow );
+		--color-callout-error: var( --color-black );
+		--color-callout-error-background: var( --color-yellow );
+		--color-callout-error-border: var( --color-yellow );
+	}
+}
