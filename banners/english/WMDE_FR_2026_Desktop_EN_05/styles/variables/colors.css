@@ -50,9 +50,11 @@
 	--color-callout-error-border: var( --color-red-600 );
 	--color-callout-error-background: var( --color-red-100 );
 
-	--progress-track-border-color: var( --color-red-600 );
 	--progress-fill-background: var( --color-red-600 );
 	--progress-fill-color: var( --color-white );
+	--progress-track-background: var( --color-red-100 );
+	--progress-time-fill-background: #14213d;
+	--progress-time-track-background: #dde4e9;
 
 	--soft-close-countdown: var( --color-red-600 );
 }
@@ -87,6 +89,10 @@
 	--color-callout-error: var( --color-red-600 );
 	--color-callout-error-border: var( --color-red-600 );
 	--color-callout-error-background: var( --color-grey-900 );
+
+	--progress-track-background: #4e4646;
+	--progress-time-fill-background: var( --color-blue-400 );
+	--progress-time-track-background: #353c4a;
 }
 
 @media ( prefers-color-scheme: dark ) {
@@ -120,5 +126,9 @@
 		--color-callout-error: var( --color-red-600 );
 		--color-callout-error-border: var( --color-red-600 );
 		--color-callout-error-background: var( --color-grey-900 );
+
+		--progress-track-background: #4e4646;
+		--progress-time-fill-background: var( --color-blue-400 );
+		--progress-time-track-background: #353c4a;
 	}
 }

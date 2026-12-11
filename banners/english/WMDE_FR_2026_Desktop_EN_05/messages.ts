@@ -9,6 +9,7 @@ import FallbackBanner from '@src/components/FallbackBanner/messages/FallbackBann
 import ProgressBar from '@src/components/ProgressBar2026/messages/ProgressBar.en';
 import BannerConductor from '@src/components/BannerConductor/messages/BannerConductor.en';
 import ContentCopier from '@src/components/ContentCopier/messages/ContentCopier.en';
+import DoubleProgressBarEn from '@src/components/ProgressBar/messages/DoubleProgressBar.en';
 
 const messages: TranslationMessages = {
 	...DynamicCampaignTextEn,
@@ -21,6 +22,7 @@ const messages: TranslationMessages = {
 	...ProgressBar,
 	...BannerConductor,
 	...ContentCopier,
+	...DoubleProgressBarEn,
 	'already-donated-link': 'I\'ve already donated',
 	'upgrade-to-yearly-copy': '<p>Every year we are dependent on the support of people like you. Yearly donations ' +
 		'help sustainably and enable long term development.</p>' +
@@ -31,8 +33,6 @@ const messages: TranslationMessages = {
 	'form-error': 'Please fix the errors below',
 	'visitors-vs-donors-sentence': 'Our fundraising appeal is displayed over {{millionImpressionsPerDay}} million' +
 		' times a day, but currently only ca. {{totalNumberOfDonors}} people have donated.',
-	'progress-today': 'Today:',
-	'progress-drama': 'Last year around this time:',
 };
 
 export default messages;
