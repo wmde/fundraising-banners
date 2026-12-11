@@ -7,6 +7,7 @@ import MainDonationForm from '@src/components/DonationForm/Forms/messages/MainDo
 import ProgressBar from '@src/components/ProgressBar2026/messages/ProgressBar.de';
 import BannerConductor from '@src/components/BannerConductor/messages/BannerConductor.de';
 import ContentCopier from '@src/components/ContentCopier/messages/ContentCopier.de';
+import DoubleProgressBar from '@src/components/ProgressBar/messages/DoubleProgressBar.de';
 
 const messages: TranslationMessages = {
 	...DynamicCampaignText,
@@ -17,6 +18,7 @@ const messages: TranslationMessages = {
 	...ProgressBar,
 	...BannerConductor,
 	...ContentCopier,
+	...DoubleProgressBar,
 	'upgrade-to-yearly-copy': '<p>Jedes Jahr sind wir auf die Unterstützung von Menschen wie Ihnen angewiesen. ' +
 		'Jährliche Spenden helfen uns nachhaltig und ermöglichen langfristige Weiterentwicklungen.</p>' +
 		'<p>Sie gehen kein Risiko ein: Jederzeit formlos zu sofort kündbar.</p>',
