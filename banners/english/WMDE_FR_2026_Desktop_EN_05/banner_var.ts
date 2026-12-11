@@ -29,7 +29,6 @@ import { WindowTimer } from '@src/utils/Timer';
 import { currentCampaignTimePercentage } from '@src/components/ProgressBar/currentCampaignTimePercentage';
 import { LocalStorageCloseTracker } from '@src/utils/LocalCloseTracker';
 import { RoundedIntegerEn } from '@src/utils/DynamicContent/formatters/RoundedIntegerEn';
-import DailyAmounts2025 from './DailyAmounts2025';
 
 const localeFactory = new LocaleFactoryEn();
 const translator = new Translator( messages );
@@ -55,7 +54,6 @@ const app = createVueApp( BannerConductor, {
 		remainingImpressions: impressionCount.getRemainingImpressions( page.getMaxBannerImpressions( 'english' ) ),
 		donationLink: createFallbackDonationURL( page.getTracking(), impressionCount, { locale: Locales.EN } ),
 		localCloseTracker: new LocalStorageCloseTracker( 'enDesktop', null ),
-		dailyAmounts: new DailyAmounts2025( date, page.getCampaignParameters(), formatters ),
 	},
 	resizeHandler: new WindowResizeHandler(),
 	banner: Banner,
