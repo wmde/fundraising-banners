@@ -16,11 +16,15 @@
 	</KeenSliderSlide>
 	<KeenSliderSlide :current-slide="currentSlide" :index="2" class="wmde-b-prose" data-align="centered">
 		<p>
-			An unprecedented rise in hardware costs is making the essential equipment
-			needed to keep Wikipedia available to everyone much more expensive.
+			An unprecedented rise in hardware costs is making the essential equipment needed to keep Wikipedia available to everyone much more expensive.
 			<AnimatedText :is-visible="currentSlide === 2">Your donation helps our nonprofit meet those costs while keeping Wikipedia free and independent.</AnimatedText>
 			Unfortunately, this year fewer readers donate.
-			This is why we need you now: Please donate €5 today.
+		</p>
+	</KeenSliderSlide>
+	<KeenSliderSlide :current-slide="currentSlide" :index="3" class="wmde-b-prose" data-align="centered">
+		<p>
+			{{ visitorsVsDonorsSentence }}
+			This is why we need you now: The average donation is {{ averageDonation }} but even €5 makes a difference.
 			Thank you.
 		</p>
 	</KeenSliderSlide>
@@ -38,6 +42,6 @@ interface Props {
 
 defineProps<Props>();
 
-const { currentDayName, currentDate } = inject<DynamicContent>( 'dynamicCampaignText' );
+const { currentDayName, currentDate, visitorsVsDonorsSentence, averageDonation } = inject<DynamicContent>( 'dynamicCampaignText' );
 
 </script>
