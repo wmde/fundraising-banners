@@ -38,7 +38,6 @@ const runtimeEnvironment = new UrlRuntimeEnvironment( window.location );
 const impressionCount = new LocalImpressionCount( page.getTracking().keyword, runtimeEnvironment );
 const tracker = new LegacyTrackerWPORG( mediaWiki, page.getTracking().keyword, eventMappings, runtimeEnvironment );
 
-const date = new Date();
 const formatters = localeFactory.getFormatters();
 formatters.integer = new RoundedIntegerEn();
 

@@ -1,7 +1,7 @@
 import { describe, test } from 'vitest';
 import type { VueWrapper } from '@vue/test-utils';
 import { mount } from '@vue/test-utils';
-import FallbackBanner from '@banners/english/WMDE_FR_2026_Desktop_EN_04/components/FallbackBanner.vue';
+import FallbackBanner from '@banners/english/WMDE_FR_2026_Desktop_EN_05/components/FallbackBanner.vue';
 import { BannerStates } from '@src/components/BannerConductor/StateMachine/BannerStates';
 import { useOfFundsContent } from '@test/banners/useOfFundsContent';
 import { newDynamicContent } from '@test/banners/dynamicCampaignContent';
