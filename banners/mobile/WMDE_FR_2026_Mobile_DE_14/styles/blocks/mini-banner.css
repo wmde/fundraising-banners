@@ -39,6 +39,9 @@
 	flex-direction: column;
 
 	background: var( --mini-content-background );
+	border-style: solid;
+	border-color: var( --mini-border-color );
+	border-width: var( --mini-border-width, 0px );
 	border-radius: 1rem;
 	color: var( --mini-color );
 	text-wrap: balance;

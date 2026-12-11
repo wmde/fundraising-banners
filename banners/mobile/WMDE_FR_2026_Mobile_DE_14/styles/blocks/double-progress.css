@@ -6,4 +6,5 @@
 
 .wmde-b-double-progress > :last-child {
 	--progress-fill-background: var( --progress-time-fill-background );
+	--progress-fill-color: var( --progress-time-fill-color );
 }
