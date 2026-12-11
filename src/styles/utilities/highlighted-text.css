@@ -1,3 +1,11 @@
+.wmde-u-highlighted-text {
+	color: var( --color-highlighted );
+}
+
+.wmde-u-highlighted-text[ data-success ] {
+	color: var( --color-highlighted-success );
+}
+
 .wmde-u-highlighted-text[ data-error ] {
 	color: var( --color-error );
 }

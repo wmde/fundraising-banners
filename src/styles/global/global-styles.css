@@ -30,8 +30,8 @@
 }
 
 .wmde-banner hr {
-	margin-block: var( --space-3xs );
-	background-color: var( --color-grey-100 );
+	border-block-start: 1px solid var( --hr-stroke );
+	margin-block: var( --flow-space, var( --space-xl ) );
 }
 
 .wmde-banner fieldset {
