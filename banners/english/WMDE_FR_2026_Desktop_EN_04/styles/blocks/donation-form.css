@@ -41,5 +41,5 @@
 
 .wmde-b-donation-form h2,
 .wmde-b-donation-form p {
-	font-size: 13px;
+	font-size: var( --type-step-00 );
 }
