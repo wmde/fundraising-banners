@@ -1,10 +1,21 @@
 .wmde-b-animated-text {
 	background: var( --animated-text-background );
+}
+
+.wmde-b-animated-text[ data-has-text-change ] > span {
+	color: transparent;
+	background: var( --animated-text-color );
+	background-clip: text;
+}
+
+.wmde-b-animated-text,
+.wmde-b-animated-text[ data-has-text-change ] > span {
 	background-size: 201% 100%;
 	background-position: 100% 0;
 	transition: background-position 2s;
 }
 
-.wmde-b-animated-text--visible {
+.wmde-b-animated-text--visible,
+.wmde-b-animated-text--visible[ data-has-text-change ] > span {
 	background-position: 0 0;
 }

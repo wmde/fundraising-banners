@@ -24,8 +24,9 @@
 	--mini-color: var( --color-black );
 	--mini-border-color: var( --color-black );
 	--headline-line-color: var( --color-black );
-	/* TODO somehow fix the text foreground color here (but only in the part that the animation already reached) */
+
 	--animated-text-background: linear-gradient( 270deg, transparent 0%, transparent 50%, var( --color-blue ) 50%, var( --color-blue ) 100% );
+	--animated-text-color: linear-gradient( 270deg, var( --color-black ) 0%, var( --color-black ) 50%, var( --color-white ) 50%, var( --color-white ) 100% );
 	--slider-pagination-background: rgb( from var( --color-black ) r g b / 25% );
 	--slider-pagination-background-active: var( --color-black );
 

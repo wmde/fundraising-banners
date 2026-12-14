@@ -31,7 +31,7 @@
 
 	<KeenSliderSlide :current-slide="currentSlide" :index="3" class="wmde-b-prose" data-align="centered">
 		<p>
-			<AnimatedText :is-visible="currentSlide === 3">{{ visitorsVsDonorsSentence }}</AnimatedText>
+			<AnimatedText :is-visible="currentSlide === 3" data-has-text-change>{{ visitorsVsDonorsSentence }}</AnimatedText>
 			Die durchschnittliche Spende beträgt {{ averageDonation }}, doch bereits 10&nbsp;€ helfen uns weiter.
 		</p>
 	</KeenSliderSlide>
