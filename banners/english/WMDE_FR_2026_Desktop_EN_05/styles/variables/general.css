@@ -1,6 +1,7 @@
 .wmde-banner {
 	--gutter: var( --space-xs );
 	--flow-space: var( --space-xs );
+
 	/* reduce the height again when possible (during clean up for example) */
 	--banner-height: 420px;
 	--banner-form-width: clamp( 18.75rem, 15rem + 5vw, 21.875rem );
