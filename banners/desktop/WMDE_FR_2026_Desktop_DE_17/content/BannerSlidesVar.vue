@@ -23,6 +23,7 @@
 		<p>
 			Hat Wikipedia Ihnen in diesem Jahr Wissen im Wert einer Tasse Kaffee geschenkt?
 			Dann entscheiden Sie sich, eine der seltenen Ausnahmen zu sein, und geben Sie etwas zurück.
+			Jeder Beitrag hilft – am wirksamsten ist dabei eine jährliche Spende von z.B. 5&nbsp;€.
 			Vielen Dank!
 		</p>
 	</KeenSliderSlide>
