@@ -11,7 +11,7 @@ describe( 'AnimatedText.vue', () => {
 			}
 		} );
 
-		expect( wrapper.html() ).toStrictEqual( '<span class="wmde-b-animated-text">I have text</span>' );
+		expect( wrapper.html() ).toStrictEqual( '<span class="wmde-b-animated-text"><span>I have text</span></span>' );
 	} );
 
 	it( 'does not show if text is empty', () => {

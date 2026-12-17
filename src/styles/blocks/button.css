@@ -8,7 +8,7 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	border: 0;
+	border: var( --button-border, 0 );
 	height: var( --height );
 	border-radius: calc( var( --height ) / 2 );
 	font-weight: bold;
@@ -30,11 +30,13 @@
 .wmde-b-button[ data-theme='secondary' ] {
 	--background: var( --button-background-secondary );
 	--color: var( --button-color-secondary, currentColor );
+	border: var( --button-border-secondary, 0 );
 }
 
 .wmde-b-button[ data-theme='teritary' ] {
 	--background: var( --button-background-teritary );
 	--color: var( --button-color-teritary );
+	border: var( --button-border-teritary, 0 );
 }
 
 .wmde-b-button[ data-fill ] {
