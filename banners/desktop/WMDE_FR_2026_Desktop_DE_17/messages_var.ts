@@ -36,8 +36,8 @@ const messages: TranslationMessages = {
 
 	'prefix-days-left': 'Nur noch',
 
-	'visitors-vs-donors-sentence': 'Über {{millionImpressionsPerDay}} Millionen Mal wird unser Spendenaufruf täglich angezeigt, aber nur rund {{totalNumberOfDonors}} Menschen haben bisher gespendet.',
-	'visitors-vs-donors-sentence-last-year': 'Über {{millionImpressionsPerDay}} Millionen Mal wird unser Spendenaufruf täglich angezeigt, aber nur rund {{totalNumberOfDonors}} Menschen haben bisher gespendet – das sind sogar {{fewerDonorsThanLastYear}} weniger als letztes Jahr.',
+	'visitors-vs-donors-sentence': 'Über {{millionImpressionsPerDay}} Millionen Mal wird unser Spendenaufruf täglich angezeigt, rund {{totalNumberOfDonors}} Menschen haben bisher gespendet.',
+	'visitors-vs-donors-sentence-last-year': 'Über {{millionImpressionsPerDay}} Millionen Mal wird unser Spendenaufruf täglich angezeigt, rund {{totalNumberOfDonors}} Menschen haben bisher gespendet – das sind {{fewerDonorsThanLastYear}} weniger als letztes Jahr.',
 	'payment-bank-transfer': 'Überweisung',
 	'skip-link': 'Weiter zum Formular',
 	'form-label': 'Spenden Formular',
