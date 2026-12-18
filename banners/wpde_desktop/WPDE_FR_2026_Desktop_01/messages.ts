@@ -7,6 +7,7 @@ import MainDonationFormDe from '@src/components/DonationForm/Forms/messages/Main
 import ProgressBar from '@src/components/ProgressBar2026/messages/ProgressBar.de';
 import BannerConductor from '@src/components/BannerConductor/messages/BannerConductor.de';
 import ContentCopier from '@src/components/ContentCopier/messages/ContentCopier.de';
+import DoubleProgressBar from '@src/components/ProgressBar/messages/DoubleProgressBar.de';
 
 const messages: TranslationMessages = {
 	...DynamicCampaignTextDe,
@@ -17,6 +18,7 @@ const messages: TranslationMessages = {
 	...ProgressBar,
 	...BannerConductor,
 	...ContentCopier,
+	...DoubleProgressBar,
 	'already-donated-link': 'Habe schon gespendet',
 	'upgrade-to-yearly-copy': '<p>Jedes Jahr sind wir auf Menschen wie Sie angewiesen. Jährliche Spenden helfen uns' +
 		' besonders und ermöglichen langfristige Weiterentwicklungen.</p>' +
@@ -25,7 +27,5 @@ const messages: TranslationMessages = {
 	'skip-link': 'Weiter zum Formular',
 	'form-label': 'Spenden Formular',
 	'form-error': 'Bitte Formular vervollständigen',
-	'progress-today': 'Heute:',
-	'progress-drama': 'Letztes Jahr bereits:',
 };
 export default messages;
