@@ -19,7 +19,6 @@ import { createFormActions } from '@src/createFormActions';
 import messages from './messages';
 import { LocaleFactoryWpDe } from '@src/utils/LocaleFactory/LocaleFactoryWpDe';
 import { WindowTimer } from '@src/utils/Timer';
-import DailyAmounts2025 from '@src/utils/DynamicContent/DailyAmounts2025';
 import { dailyDonors2025 } from '@src/utils/DynamicContent/DailyDonors2025';
 
 const date = new Date();
@@ -49,7 +48,6 @@ const app = createVueApp( BannerConductor, {
 	bannerCategory: 'fundraising',
 	bannerProps: {
 		useOfFundsContent: localeFactory.getUseOfFundsLoader().getContent(),
-		dailyAmounts: new DailyAmounts2025( date, page.getCampaignParameters(), formatters ),
 	},
 	resizeHandler: new WindowResizeHandler(),
 	banner: Banner,
