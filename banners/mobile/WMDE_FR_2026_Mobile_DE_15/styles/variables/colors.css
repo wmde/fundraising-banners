@@ -1,0 +1,146 @@
+.wmde-banner {
+	--color-white: #ffffff;
+	--color-black: #111111;
+
+	--color-yellow: #ffde4b;
+	--color-cream: #fff6cc;
+	--color-blue: #0057b8;
+	--color-lightgrey: #565656;
+	--color-grey-100: #eaecf0;
+
+	--color-red-100: #ffe8e8;
+	--color-red-600: #990a00;
+
+	--banner-shadow: 0 3px 0.6em rgb( 60 60 60 / 40% );
+	--font-color: var( --color-black );
+	--banner-color: var( --color-black );
+
+	--info-icon-background: var( --color-black );
+	--info-icon-color: var( --color-yellow );
+
+	--mini-background: var( --color-white );
+	--mini-content-background: var( --color-yellow );
+	--mini-color: var( --color-black );
+	--mini-border-color: var( --color-black );
+	--headline-line-color: var( --color-black );
+
+	--animated-text-background: linear-gradient( 270deg, transparent 0%, transparent 50%, var( --color-blue ) 50%, var( --color-blue ) 100% );
+	--animated-text-color: linear-gradient( 270deg, var( --color-black ) 0%, var( --color-black ) 50%, var( --color-white ) 50%, var( --color-white ) 100% );
+	--slider-pagination-background: rgb( from var( --color-black ) r g b / 25% );
+	--slider-pagination-background-active: var( --color-black );
+
+	--modal-background: var( --color-white );
+	--modal-content-background: var( --color-yellow );
+	--modal-content-color: var( --color-black );
+
+	--button-background: var( --color-black );
+	--button-background-secondary: var( --color-blue );
+	--button-background-teritary: var( --color-blue );
+	--button-color: var( --color-yellow );
+	--button-color-secondary: var( --color-white );
+	--button-color-teritary: var( --color-white );
+
+	--form-background: var( --color-cream );
+	--form-field-border: var( --color-lightgrey );
+	--form-field-background: var( --color-white );
+	--form-field-border-hover: var( --color-grey-100 );
+	--form-field-background-hover: var( --color-grey-100 );
+	--form-field-border-active: var( --color-blue );
+	--form-field-background-active: var( --color-yellow );
+	--form-field-color-active: var( --color-black );
+
+	--content-copier-font-size: var( --type-step-000 );
+	--content-copier-copied-background: var( --color-yellow );
+
+	--color-callout: var( --color-yellow );
+	--color-callout-border: transparent;
+	--color-callout-background: var( --color-black );
+	--heart-icon-fill: var( --color-blue );
+
+	--color-error: var( --color-red-600 );
+	--color-callout-error-border: var( --color-red-600 );
+	--color-callout-error-background: var( --color-red-100 );
+
+	--progress-track-background: var( --color-white );
+	--progress-fill-background: var( --color-black );
+	--progress-fill-color: var( --color-yellow );
+	--progress-time-fill-background: var( --color-blue );
+	--progress-time-fill-color: var( --color-white );
+	--progress-track-border-color: var( --color-black );
+}
+
+.skin-theme-clientpref-night .wmde-banner {
+	--color-black: #101418;
+	--color-white: #eaecf0;
+
+	--color-brown: #1f1c10;
+	--color-browngrey: #6b6551;
+	--color-grey: #3d3d3d;
+	--color-lightblue: #7fb2ff;
+
+	--color-red-200: #ff8888;
+
+	--font-color: var( --color-white );
+	--banner-color: var( --color-white );
+
+	--mini-background: var( --color-black );
+	--modal-background: var( --color-black );
+
+	--button-border: 2px solid var( --color-yellow );
+
+	--form-background: var( --color-brown );
+	--form-field-background: var( --color-grey );
+	--form-field-background-hover: var( --color-browngrey );
+	--form-field-border: var( --color-browngrey );
+	--form-field-border-hover: var( --color-browngrey );
+	--form-field-color: var( --color-white );
+	--form-field-background-active: var( --color-blue );
+	--form-field-color-active: var( --color-white );
+	--form-field-border-active: var( --color-blue );
+
+	--color-callout-border: var( --color-yellow );
+	--color-callout-background: #2a2510;
+	--heart-icon-fill: var( --color-lightblue );
+
+	--color-error: var( --color-red-200 );
+	--color-callout-error: var( --color-black );
+}
+
+@media ( prefers-color-scheme: dark ) {
+	.skin-theme-clientpref-os .wmde-banner {
+		--color-black: #101418;
+		--color-white: #eaecf0;
+
+		--color-brown: #1f1c10;
+		--color-browngrey: #6b6551;
+		--color-grey: #3d3d3d;
+		--color-lightblue: #7fb2ff;
+
+		--color-red-200: #ff8888;
+
+		--font-color: var( --color-white );
+		--banner-color: var( --color-white );
+
+		--mini-background: var( --color-black );
+		--modal-background: var( --color-black );
+
+		--button-border: 2px solid var( --color-yellow );
+
+		--form-background: var( --color-brown );
+		--form-field-background: var( --color-grey );
+		--form-field-background-hover: var( --color-browngrey );
+		--form-field-border: var( --color-browngrey );
+		--form-field-border-hover: var( --color-browngrey );
+		--form-field-color: var( --color-white );
+		--form-field-background-active: var( --color-blue );
+		--form-field-color-active: var( --color-white );
+		--form-field-border-active: var( --color-blue );
+
+		--color-callout-border: var( --color-yellow );
+		--color-callout-background: #2a2510;
+		--heart-icon-fill: var( --color-lightblue );
+
+		--color-error: var( --color-red-200 );
+		--color-callout-error: var( --color-black );
+	}
+}
