@@ -23,20 +23,11 @@ import { FormStepShownEvent } from '@src/tracking/events/FormStepShownEvent';
 import type { Translator } from '@src/Translator';
 import { LocalCloseTracker } from '@src/utils/LocalCloseTracker';
 import { BannerSubmitOnReturnEvent } from '@src/tracking/events/BannerSubmitOnReturnEvent';
-import { DailyAmounts } from '@src/utils/DynamicContent/DailyAmounts2025';
 
 let pageScroller: PageScroller;
 let tracker: Tracker;
 const formModel = useFormModel();
 const translator = ( key: string ): string => key;
-
-const dailyAmounts: DailyAmounts = {
-	formattedDifference: function (): string {
-		return '42 €';
-	},
-	formattedCurrent: '4.2m €',
-	progressPercentage: 66,
-};
 
 describe( 'WMDE_FR_2026_Mobile_DE_15_ctrl', () => {
 	let showCallback: Mock;
@@ -90,7 +81,6 @@ describe( 'WMDE_FR_2026_Mobile_DE_15_ctrl', () => {
 				useOfFundsContent,
 				pageScroller,
 				localCloseTracker,
-				dailyAmounts
 			},
 			global: {
 				mocks: {
