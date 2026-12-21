@@ -43,9 +43,9 @@
 	--form-background: var( --color-cream );
 	--form-field-border: var( --color-lightgrey );
 	--form-field-background: var( --color-white );
-	--form-field-border-hover: var( --color-grey-100 );
+	--form-field-border-hover: var( --color-black );
 	--form-field-background-hover: var( --color-grey-100 );
-	--form-field-border-active: var( --color-blue );
+	--form-field-border-active: var( --color-black );
 	--form-field-background-active: var( --color-yellow );
 	--form-field-color-active: var( --color-black );
 
@@ -82,6 +82,7 @@
 
 	--font-color: var( --color-white );
 	--banner-color: var( --color-white );
+	--nav-hover-background: var( --color-grey );
 
 	--mini-background: var( --color-black );
 	--modal-background: var( --color-black );
@@ -92,7 +93,7 @@
 	--form-field-background: var( --color-grey );
 	--form-field-background-hover: var( --color-browngrey );
 	--form-field-border: var( --color-browngrey );
-	--form-field-border-hover: var( --color-browngrey );
+	--form-field-border-hover: var( --color-white );
 	--form-field-color: var( --color-white );
 	--form-field-background-active: var( --color-blue );
 	--form-field-color-active: var( --color-white );
@@ -120,6 +121,7 @@
 
 		--font-color: var( --color-white );
 		--banner-color: var( --color-white );
+		--nav-hover-background: var( --color-grey );
 
 		--mini-background: var( --color-black );
 		--modal-background: var( --color-black );
