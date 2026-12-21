@@ -14,7 +14,6 @@
 			@close="hideModal"
 			@membership-with-amount="membershipWithAmount"
 			@membership-without-amount="membershipWithoutAmount"
-			@dialogue-opened="dialogueOpened"
 		>
 			<template #subscribe>
 				<a
@@ -46,7 +45,6 @@ import MiniBanner from '../components/MiniBanner.vue';
 import BannerModal from './BannerModal.vue';
 import { ThankYouModalHiddenEvent } from '@src/tracking/events/ThankYouModalHiddenEvent';
 import type { ThankYouContent } from '@src/domain/EditableContent/ThankYouContent';
-import { ThankYouSectionExpandedEvent } from '@src/tracking/events/ThankYouSectionExpandedEvent';
 
 enum ContentStates {
 	Mini = 'wmde-banner-wrapper--mini',
@@ -86,10 +84,6 @@ const hideModal = (): void => {
 const submit = ( url: string, userChoice: string ): void => {
 	tracker.trackEvent( new BannerSubmitEvent( 'ThankYouBanner', userChoice ) );
 	window.open( url, '_blank' );
-};
-
-const dialogueOpened = ( dialogueName: string ): void => {
-	tracker.trackEvent( new ThankYouSectionExpandedEvent( dialogueName ) );
 };
 
 const membershipWithAmount = (): void => {

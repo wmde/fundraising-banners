@@ -12,8 +12,6 @@ import { BannerStates } from '@src/components/BannerConductor/StateMachine/Banne
 import { TimerStub } from '@test/fixtures/TimerStub';
 import { ThankYouModalHiddenEvent } from '@src/tracking/events/ThankYouModalHiddenEvent';
 import thankYouContent from '@test/fixtures/ThankYouContent';
-import { ThankYouSectionExpandedEvent } from '@src/tracking/events/ThankYouSectionExpandedEvent';
-import BannerDisclosure from '@banners/thank_you/components/BannerDisclosure.vue';
 
 describe( 'BannerCtrl.vue', () => {
 	let tracker: Tracker;
@@ -134,7 +132,7 @@ describe( 'BannerCtrl.vue', () => {
 		};
 		const wrapper = getWrapper();
 
-		const subscribeLink = wrapper.find( 'footer p:first-child a:first-child' );
+		const subscribeLink = wrapper.find( 'footer a:first-child' );
 		await subscribeLink.trigger( 'click' );
 
 		expect( location ).toStrictEqual( 'SUBSCRIBE URL' );
@@ -151,25 +149,11 @@ describe( 'BannerCtrl.vue', () => {
 		Object.defineProperty( window, 'location', { writable: true, configurable: true, value: location } );
 		const wrapper = getWrapper();
 
-		const useOfFundsLink = wrapper.find( 'footer p:first-child a:last-child' );
+		const useOfFundsLink = wrapper.find( 'footer a:last-child' );
 		await useOfFundsLink.trigger( 'click' );
 
 		expect( location ).toStrictEqual( 'USE OF FUNDS' );
 		expect( tracker.trackEvent ).toBeCalledTimes( 1 );
 		expect( tracker.trackEvent ).toBeCalledWith( new BannerSubmitEvent( 'ThankYouBanner', 'use-of-funds' ) );
-	} );
-
-	it( 'tracks when dialogues are opened', async () => {
-		const wrapper = getWrapper();
-
-		const disclosures = wrapper.findAllComponents( BannerDisclosure );
-		disclosures[ 0 ].vm.$emit( 'dialogueToggled', true );
-		disclosures[ 0 ].vm.$emit( 'dialogueToggled', false );
-		disclosures[ 1 ].vm.$emit( 'dialogueToggled', true );
-		disclosures[ 1 ].vm.$emit( 'dialogueToggled', false );
-
-		expect( tracker.trackEvent ).toBeCalledTimes( 2 );
-		expect( tracker.trackEvent ).toBeCalledWith( new ThankYouSectionExpandedEvent( 'knowledge' ) );
-		expect( tracker.trackEvent ).toBeCalledWith( new ThankYouSectionExpandedEvent( 'help' ) );
 	} );
 } );
