@@ -27,7 +27,7 @@ const messages: TranslationMessages = {
 	'already-donated-link': 'Habe schon gespendet',
 	'soft-close-prompt': 'Dürfen wir später nochmal fragen?',
 	'upgrade-to-yearly-copy': `<p>Jedes Jahr sind wir auf Menschen wie Sie angewiesen. Jährliche Spenden helfen uns besonders und ermöglichen langfristige Weiterentwicklungen.</p>
-		<p>Sie gehen kein Risiko ein: Jederzeit formlos zu sofort kündbar.</p>`,
+		<p>Wir können besser planen und Sie müssen nicht erneut daran denken.</p>`,
 	'upgrade-to-yearly-no': 'Nein, ich spende einmalig {{amount}}',
 	'upgrade-to-yearly-yes': 'Ja, ich spende {{amount}} jährlich',
 	'campaign-day-only-n-days': 'Heute sind es nur noch {{days}} Tage bis zum Ende unserer Spendenkampagne.',
@@ -45,6 +45,15 @@ const messages: TranslationMessages = {
 	'progress-today': 'Heute:',
 	'progress-drama': 'Letztes Jahr bereits:',
 	'amount-missing': 'Uns fehlen noch {{amount}}',
+	'upsell-once': 'Einmalige<br>Spende',
+	'upsell-yearly': 'Jährliche<br>Spende',
+	'upsell-next-year': '2027',
+	'upsell-2-years': '2028',
+	'upsell-3-years': '2029',
+	'upsell-reminder': 'erneute<br>Errinnerung',
+	'upsell-automatic': 'automatisch<br>&amp; nachhaltig',
+	'upsell-second-heading': '1 von 10 macht es sich leicht.',
+	'upsell-risk': 'Sie gehen kein Risiko ein: Jederzeit formlos zu sofort kündbar.',
 };
 
 export default messages;
