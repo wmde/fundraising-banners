@@ -6,9 +6,9 @@
 [desktop]
 name = "Desktop"
 icon = "desktop"
-campaign = "WMDE_FR_2026_Desktop_DE_16"
-description = "Based on CTRL of desktop-de-15, VAR has different copy (fewer people read)."
-campaign_tracking = "16-ba-261214"
+campaign = "WMDE_FR_2026_Desktop_DE_17"
+description = "Based on CTRL of desktop-de-16, VAR has different copy (changes to VVD sentece)"
+campaign_tracking = "17-ba-261218"
 preview_link = "/wiki/Wikipedia:Hauptseite?devbanner={{banner}}&banner=B26_WMDE_local_prototype"
 preview_link_darkmode = "/wiki/Wikipedia:Hauptseite?devbanner={{banner}}&banner=B26_WMDE_local_prototype&vectornightmode=1"
 preview_link_offline = ""
@@ -19,14 +19,14 @@ use_of_funds_source = "MediaWiki:WMDE_Fundraising/UseOfFunds_2026_DE"
 
 # Banners of the campaign, key after "banners" can be anything
 [desktop.banners.ctrl]
-filename = "./banners/desktop/WMDE_FR_2026_Desktop_DE_16/banner_ctrl.ts"
-pagename = "WMDE_FR_2026_Desktop_DE_16_ctrl"
-tracking = "org-16-261214-ctrl"
+filename = "./banners/desktop/WMDE_FR_2026_Desktop_DE_17/banner_ctrl.ts"
+pagename = "WMDE_FR_2026_Desktop_DE_17_ctrl"
+tracking = "org-17-261218-ctrl"
 
 [desktop.banners.var]
-filename = "./banners/desktop/WMDE_FR_2026_Desktop_DE_16/banner_var.ts"
-pagename = "WMDE_FR_2026_Desktop_DE_16_var"
-tracking = "org-16-261214-var"
+filename = "./banners/desktop/WMDE_FR_2026_Desktop_DE_17/banner_var.ts"
+pagename = "WMDE_FR_2026_Desktop_DE_17_var"
+tracking = "org-17-261218-var"
 
 [desktop.test_matrix]
 platform = ["edge", "firefox_windows", "chrome_windows", "firefox_linux", "chrome_linux", "chrome_macos", "firefox_macos", "safari" ]
