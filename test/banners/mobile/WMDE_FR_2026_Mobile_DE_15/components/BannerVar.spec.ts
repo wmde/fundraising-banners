@@ -579,7 +579,7 @@ describe( 'WMDE_FR_2026_Mobile_DE_15_var', () => {
 		it( 'shows current amount and target in the progress bar', async () => {
 			const { bannerElements } = getWrapper();
 
-			expect( bannerElements.progressBarCurrent().text() ).toStrictEqual( 'amountNeededamountNeeded' );
+			expect( bannerElements.progressBarCurrent().text() ).toStrictEqual( 'amountNeeded' );
 			expect( bannerElements.progressBarTarget().text() ).toStrictEqual( 'donationTargetAmount' );
 		} );
 
