@@ -17,6 +17,9 @@ import { createTrackedURL, MEMBERSHIP_FORM_URL, SUBSCRIBE_URL, USE_OF_FUNDS_URL 
 import { Locales } from '@src/domain/Locales';
 import { WindowTimer } from '@src/utils/Timer';
 import { ThankYouContentFactoryEn } from '@src/utils/ThankYou/Factories/ThankYouContentFactoryEn';
+import { Translator } from '@src/Translator';
+import messages from './messages.en';
+import TranslationPlugin from '@src/TranslationPlugin';
 
 const mediaWiki = new WindowMediaWiki();
 const page = new PageWPORG( mediaWiki, ( new SkinFactory( mediaWiki ) ).getSkin(), new WindowSizeIssueChecker( 0 ) );
@@ -54,6 +57,7 @@ const app = createVueApp( BannerConductor, {
 	impressionCount
 } );
 
+app.use( TranslationPlugin, new Translator( messages ) );
 app.provide( 'tracker', tracker );
 app.provide( 'timer', new WindowTimer() );
 

@@ -14,6 +14,9 @@ import eventMap from './event_map.wpde';
 import { Locales } from '@src/domain/Locales';
 import { WindowTimer } from '@src/utils/Timer';
 import { ThankYouContentFactoryWpDe } from '@src/utils/ThankYou/Factories/ThankYouContentFactoryWpDe';
+import { Translator } from '@src/Translator';
+import messages from './messages.de';
+import TranslationPlugin from '@src/TranslationPlugin';
 
 // Tracking placeholders will be replaced by webpack string-replace-loader
 // using the campaign configuration ( campaign_info.toml ) for the correct values
@@ -57,6 +60,7 @@ const app = createVueApp( BannerConductor, {
 	impressionCount
 } );
 
+app.use( TranslationPlugin, new Translator( messages ) );
 app.provide( 'tracker', tracker );
 app.provide( 'timer', new WindowTimer() );
 
