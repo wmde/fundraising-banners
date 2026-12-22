@@ -38,6 +38,9 @@ const messages: TranslationMessages = {
 	'progress-today': 'Heute:',
 	'progress-drama': 'Letztes Jahr bereits:',
 	'progress-drama-short': 'Letztes Jahr:',
+	'visitors-vs-donors-sentence-last-year': 'Über {{millionImpressionsPerDay}} Millionen Mal wird unser Spendenaufruf täglich angezeigt,' +
+		' rund {{totalNumberOfDonors}} Menschen haben bisher gespendet – das sind {{fewerDonorsThanLastYear}} weniger als letztes Jahr.',
+	'prefix-days-left': 'Noch',
 };
 
 export default messages;

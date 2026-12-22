@@ -264,11 +264,16 @@ describe( 'WMDE_FR_2026_ipad_DE_01_var', () => {
 			expect( bannerElements.progressBarDonated().text() ).toStrictEqual( 'amountDonated' );
 		} );
 
-		it( 'shows the time left', async () => {
+		it( 'shows the days left', async () => {
 			const { bannerElements } = getWrapper();
 
-			expect( bannerElements.daysLeftBarClose().text() ).toStrictEqual( 'double-progress-close' );
 			expect( bannerElements.daysLeftBarLeft().text() ).toStrictEqual( 'daysLeftSentence' );
+		} );
+
+		it( 'does not show the drama text', async () => {
+			const { bannerElements } = getWrapper();
+
+			expect( bannerElements.daysLeftBarClose().text() ).toStrictEqual( '' );
 		} );
 
 		it( 'passes the progress to the progress bars', async () => {

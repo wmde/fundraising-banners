@@ -28,9 +28,6 @@
 			:is-late-campaign="true"
 			class="wmde-c-flow"
 		>
-			<template #fill-text>
-				{{ $translate( 'double-progress-close' ) }}
-			</template>
 			<template #target-text>
 				{{ daysLeftSentence }}
 			</template>

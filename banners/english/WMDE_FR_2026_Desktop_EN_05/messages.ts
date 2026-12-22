@@ -32,7 +32,10 @@ const messages: TranslationMessages = {
 	'form-label': 'Donation Form',
 	'form-error': 'Please fix the errors below',
 	'visitors-vs-donors-sentence': 'Our fundraising appeal is displayed over {{millionImpressionsPerDay}} million' +
-		' times a day, but currently only ca. {{totalNumberOfDonors}} people have donated.',
+		' times a day, currently only ca. {{totalNumberOfDonors}} people have donated.',
+	'visitors-vs-donors-sentence-last-year': 'Our fundraising appeal is displayed over {{millionImpressionsPerDay}} million' +
+		' times a day, currently only around {{totalNumberOfDonors}} people have donated – that\'s {{fewerDonorsThanLastYear}} fewer than last year.',
+	'prefix-days-left': '',
 };
 
 export default messages;
