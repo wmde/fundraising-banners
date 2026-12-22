@@ -15,7 +15,7 @@ export class CurrencyDe implements Currency {
 		this._customAmountInputFormatter = formatter( { round: 2, decimal: ',', integerSeparator: '', padRight: 2 } );
 		this._millionsFormatter = formatter( { round: 1, decimal: ',', suffix: '\u00a0Mio.\u00a0€', padRight: 1 } );
 		this._millionsNumericFormatter = formatter( { round: 1, decimal: ',', padRight: 1 } );
-		this._euroAmountWithThousandSeparatorFormatter = formatter( { truncate: 0, integerSeparator: '.', suffix: '\u00a0Euro' } );
+		this._euroAmountWithThousandSeparatorFormatter = formatter( { truncate: 0, integerSeparator: '.', suffix: '\u00a0€' } );
 	}
 
 	// TODO: investigate if we need rounding behaviour or can do 'truncate':0 instead of replace( ',00', '' )

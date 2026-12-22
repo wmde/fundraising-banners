@@ -46,8 +46,8 @@
 }
 
 .wmde-b-form-field:is( .wmde-b-form-field--checked, :has( input:checked ) ) {
-	background: var( --form-field-background-active );
-	border: var( --form-field-border-active );
+	--form-field-background: var( --form-field-background-active );
+	--form-field-border: var( --form-field-border-active );
 	color: var( --form-field-color-active );
 }
 

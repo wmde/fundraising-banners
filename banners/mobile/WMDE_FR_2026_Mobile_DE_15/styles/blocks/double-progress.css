@@ -1,0 +1,10 @@
+.wmde-b-double-progress {
+	--flow-space: var( --space-2xs );
+
+	width: 100%;
+}
+
+.wmde-b-double-progress > :last-child {
+	--progress-fill-background: var( --progress-time-fill-background );
+	--progress-fill-color: var( --progress-time-fill-color );
+}
