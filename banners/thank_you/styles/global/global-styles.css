@@ -29,7 +29,7 @@
 }
 
 .wmde-banner small {
-	font-size: var( --type-step-00 );
+	font-size: var( --type-step-000 );
 }
 
 .wmde-banner ul:not( [ class ] ) {
@@ -91,7 +91,7 @@
 	margin-block-start: var( --space-s );
 }
 
-.wmde-banner a:not( [ class ] ) {
+.wmde-banner a {
 	color: var( --link-colour );
 }
 
@@ -100,9 +100,7 @@
 	outline: 2px solid var( --focus-colour, currentColor );
 }
 
-.wmde-banner :is( a:not( [ class ] ):hover,
-a:not( [ class ] ):focus-visible,
-a[ aria-current ] ) {
+.wmde-banner :is( a:hover, a:focus-visible, a[ aria-current ] ) {
 	color: var( --link-colour-hover );
 }
 

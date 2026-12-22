@@ -7,7 +7,7 @@ import { LocalImpressionCount } from '@src/utils/LocalImpressionCount';
 import BannerConductor from '@src/components/BannerConductor/BannerConductor.vue';
 import { WindowResizeHandler } from '@src/utils/ResizeHandler';
 import Banner from './components/BannerCtrl.vue';
-import { createTrackedURL, MEMBERSHIP_FORM_URL, SUBSCRIBE_URL, USE_OF_FUNDS_URL } from './createTrackedURL';
+import { createTrackedURL, MEMBERSHIP_FORM_URL, USE_OF_FUNDS_URL } from './createTrackedURL';
 import PageWPDE from '@src/page/PageWPDE';
 import { TrackerWPDE } from '@src/tracking/TrackerWPDE';
 import eventMap from './event_map.wpde';
@@ -29,7 +29,7 @@ const page = new PageWPDE( tracking );
 const runtimeEnvironment = new UrlRuntimeEnvironment( window.location );
 const impressionCount = new LocalImpressionCount( page.getTracking().keyword, runtimeEnvironment );
 const tracker = new TrackerWPDE( 'FundraisingTracker', page.getTracking().keyword, eventMap, runtimeEnvironment );
-const thankYouContentFactory = new ThankYouContentFactoryWpDe();
+const thankYouContent = ( new ThankYouContentFactoryWpDe() ).getThankYouContentLoader().getContent();
 
 const app = createVueApp( BannerConductor, {
 	page,
@@ -39,21 +39,15 @@ const app = createVueApp( BannerConductor, {
 	},
 	bannerCategory: 'fundraisingThankyou',
 	bannerProps: {
-		thankYouContent: thankYouContentFactory.getThankYouContentLoader().getContent(),
-		subscribeURL: createTrackedURL( SUBSCRIBE_URL, page.getTracking(), impressionCount, { locale: Locales.DE } ),
+		thankYouContent,
+		buttonText: thankYouContent[ 'main-message-button-var' ],
 		useOfFundsURL: createTrackedURL( USE_OF_FUNDS_URL, page.getTracking(), impressionCount, { locale: Locales.DE } ),
-		membershipWithAmountURL: createTrackedURL( MEMBERSHIP_FORM_URL, page.getTracking(), impressionCount, {
+		membershipURL: createTrackedURL( MEMBERSHIP_FORM_URL, page.getTracking(), impressionCount, {
 			locale: Locales.DE,
-			interval: '1',
-			fee: '500',
 			type: 'sustaining',
 			mf: '1'
 		} ),
-		membershipWithoutAmountURL: createTrackedURL( MEMBERSHIP_FORM_URL, page.getTracking(), impressionCount, {
-			locale: Locales.DE,
-			type: 'sustaining',
-			mf: '1'
-		} )
+		impressionCount
 	},
 	resizeHandler: new WindowResizeHandler(),
 	banner: Banner,

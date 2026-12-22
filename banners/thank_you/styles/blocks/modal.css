@@ -17,6 +17,7 @@
 	--close-padding: var( --space-xs );
 	--close-margin: var( --space-3xs );
 	--flow-space: var( --space-s );
+	--nav-button-padding: var( --space-s );
 
 	background: var( --modal-background );
 	flex-direction: column;
@@ -40,10 +41,11 @@
 }
 
 .wmde-b-modal__heading {
-	height: 1.8lh;
+	height: 2lh;
 	display: flex;
 	justify-content: flex-end;
 	align-items: center;
+	border-bottom: 1px solid var( --hr-stroke );
 }
 
 .wmde-b-modal__scroll {
@@ -52,8 +54,12 @@
 }
 
 .wmde-b-modal__content {
-	padding-block-end: var( --space-s-l );
+	padding-block: var( --space-s-l );
 	padding-inline: var( --space-s-l );
+}
+
+.wmde-b-modal h2 {
+	font-weight: var( --font-bold );
 }
 
 .wmde-b-modal footer {

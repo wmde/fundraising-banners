@@ -9,11 +9,13 @@ import { mapCloseEvent } from '@src/tracking/LegacyEventTracking/mapCloseEvent';
 import { NotShownEvent } from '@src/tracking/events/NotShownEvent';
 import { mapNotShownEvent } from '@src/tracking/LegacyEventTracking/mapNotShownEvent';
 import { ThankYouModalHiddenEvent } from '@src/tracking/events/ThankYouModalHiddenEvent';
-import { ThankYouSectionExpandedEvent } from '@src/tracking/events/ThankYouSectionExpandedEvent';
+import { ShownEvent } from '@src/tracking/events/ShownEvent';
+import { mapShownEvent } from '@src/tracking/LegacyEventTracking/mapShownEvent';
 
 export default new Map<string, TrackingEventConverterFactory>( [
 	[ NotShownEvent.EVENT_NAME, mapNotShownEvent ],
 	[ CloseEvent.EVENT_NAME, mapCloseEvent ],
+	[ ShownEvent.EVENT_NAME, mapShownEvent ],
 	[
 		BannerSubmitEvent.EVENT_NAME,
 		( e: BannerSubmitEvent ): WMDESizeIssueEvent => {
@@ -22,14 +24,10 @@ export default new Map<string, TrackingEventConverterFactory>( [
 	],
 	[
 		ThankYouModalShownEvent.EVENT_NAME,
-		( e: ThankYouModalShownEvent ): WMDELegacyBannerEvent => new WMDELegacyBannerEvent( e.eventName, 1 )
+		( e: ThankYouModalShownEvent ): WMDELegacyBannerEvent => new WMDELegacyBannerEvent( e.eventName, 1, e.bannerImpressionCount )
 	],
 	[
 		ThankYouModalHiddenEvent.EVENT_NAME,
 		( e: ThankYouModalHiddenEvent ): WMDELegacyBannerEvent => new WMDELegacyBannerEvent( e.eventName, 1 )
-	],
-	[
-		ThankYouSectionExpandedEvent.EVENT_NAME,
-		( e: ThankYouModalHiddenEvent ): WMDELegacyBannerEvent => new WMDELegacyBannerEvent( `${e.eventName}-${e.userChoice}`, 1 )
 	]
 ] );

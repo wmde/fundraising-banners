@@ -21,8 +21,8 @@ describe( 'BannerModal.vue', () => {
 			props: {
 				visible: false,
 				thankYouContent,
-				membershipWithAmountUrl: 'MEMBERSHIP_WITH_AMOUNT_URL',
-				membershipWithoutAmountUrl: 'MEMBERSHIP_WITHOUT_AMOUNT_URL'
+				membershipUrl: 'MEMBERSHIP_URL',
+				buttonText: 'become-a-memberoni'
 			}
 		} );
 	};
@@ -42,7 +42,7 @@ describe( 'BannerModal.vue', () => {
 	it( 'Focuses when shown', async () => {
 		const wrapper = getWrapper();
 
-		const focusable = wrapper.find<HTMLElement>( '.wmde-b-modal__heading' );
+		const focusable = wrapper.find<HTMLElement>( '.wmde-b-modal' );
 		focusable.element.focus = vi.fn();
 
 		await wrapper.setProps( { visible: true } );
@@ -53,14 +53,10 @@ describe( 'BannerModal.vue', () => {
 	it( 'Emits events', async () => {
 		const wrapper = getWrapper();
 
-		await wrapper.find( '.wmde-b-close-button button' ).trigger( 'click' );
-		const ctaFiveEuroAmount = wrapper.find( '.wmde-b-cta > div:first-child a' );
-		await ctaFiveEuroAmount.trigger( 'click' );
-		const ctaOtherAmount = wrapper.find( '.wmde-b-cta > div:last-child a' );
-		await ctaOtherAmount.trigger( 'click' );
+		await wrapper.find( '.wmde-b-close-button' ).trigger( 'click' );
+		await wrapper.find( '.wmde-b-button' ).trigger( 'click' );
 
 		expect( wrapper.emitted( 'close' ).length ).toStrictEqual( 1 );
-		expect( wrapper.emitted( 'membershipWithAmount' ).length ).toStrictEqual( 1 );
-		expect( wrapper.emitted( 'membershipWithoutAmount' ).length ).toStrictEqual( 1 );
+		expect( wrapper.emitted( 'submit' ).length ).toStrictEqual( 1 );
 	} );
 } );

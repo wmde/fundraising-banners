@@ -8,8 +8,8 @@ describe( 'MiniBanner.vue', () => {
 	const getWrapper = (): VueWrapper<any> => {
 		return mount( MiniBanner, {
 			props: {
-				progressBarFillPercentage: 42,
-				thankYouContent
+				thankYouContent,
+				useOfFundsUrl: 'use-of-funds'
 			},
 			global: {
 				mocks: {
@@ -22,10 +22,12 @@ describe( 'MiniBanner.vue', () => {
 	it( 'Emits events', async () => {
 		const wrapper = getWrapper();
 
-		await wrapper.find( '.wmde-b-close-button button' ).trigger( 'click' );
+		await wrapper.find( '.wmde-b-close-button' ).trigger( 'click' );
 		await wrapper.find( '.wmde-b-mini-cta button' ).trigger( 'click' );
+		await wrapper.find( 'header a' ).trigger( 'click' );
 
 		expect( wrapper.emitted( 'close' ).length ).toStrictEqual( 1 );
 		expect( wrapper.emitted( 'read-more' ).length ).toStrictEqual( 1 );
+		expect( wrapper.emitted( 'use-of-funds' ).length ).toStrictEqual( 1 );
 	} );
 } );

@@ -7,4 +7,9 @@ export class ThankYouModalShownEvent implements TrackingEvent {
 	public customData: void;
 	public feature: TrackingFeatureName = 'ThankYouBanner';
 	public userChoice: string = '';
+	public bannerImpressionCount: number = 0;
+
+	public constructor( bannerImpressionCount: number = 0 ) {
+		this.bannerImpressionCount = bannerImpressionCount;
+	}
 }

@@ -11,9 +11,10 @@ export class WMDELegacyBannerEvent {
 	public finalSlide = 0;
 	public slidesShown = 0;
 
-	public constructor( eventName: string, trackingRate: number = 0.01 ) {
+	public constructor( eventName: string, trackingRate: number = 0.01, finalSlide: number = 0 ) {
 		this._eventName = eventName;
 		this._trackingRate = trackingRate;
+		this.finalSlide = finalSlide;
 	}
 
 	public getEventData( bannerName: string ): LegacyBannerEvent {

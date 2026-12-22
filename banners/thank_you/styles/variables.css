@@ -64,11 +64,13 @@
 
 	--wrapper-max-width: 99.75rem; /* Match Vector 2022 */
 	--mini-banner-height: 294px;
+	--nav-button-padding: 0;
 
-	--hr-stroke: var(--colour-grey-300);
+	--hr-stroke: var(--colour-grey-200);
 	--selection-background: var(--colour-blue-500);
 	--selection-colour: var(--colour-white);
 	--focus-colour: var(--colour-blue-500);
+	--nav-hover-background: transparent;
 
 	--font-colour: var(--colour-black);
 	--link-colour: var(--colour-blue-500);

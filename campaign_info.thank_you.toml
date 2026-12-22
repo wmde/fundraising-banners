@@ -15,7 +15,7 @@ preview_link_offline = ""
 preview_url = 'https://de.wikipedia.org/wiki/Wikipedia:Hauptseite?banner={{banner}}&devMode'
 preview_url_darkmode = 'https://de.wikipedia.org/wiki/Wikipedia:Hauptseite?banner={{banner}}&devMode&vectornightmode=1'
 wrapper_template = "wikipedia_org"
-thank_you_source = "MediaWiki:WMDE_Fundraising/Thank_You_Content_2025"
+thank_you_source = "MediaWiki:WMDE_Fundraising/Thank_You_Content_2026_de"
 
 [thank_you.banners.ctrl]
 filename = "./banners/thank_you/banner_ctrl.de.ts"
@@ -44,7 +44,7 @@ preview_link_offline = ""
 preview_url = 'https://en.wikipedia.org/wiki/Main_Page?banner={{banner}}&devMode'
 preview_url_darkmode = 'https://en.wikipedia.org/wiki/Main_Page?banner={{banner}}&devMode&vectornightmode=1'
 wrapper_template = "wikipedia_org"
-thank_you_source = "MediaWiki:WMDE_Fundraising/Thank_You_Content_2025_en"
+thank_you_source = "MediaWiki:WMDE_Fundraising/Thank_You_Content_2026_en"
 
 [thank_you_en.banners.ctrl]
 filename = "./banners/thank_you/banner_ctrl.en.ts"
@@ -73,7 +73,7 @@ preview_link_offline = ""
 preview_url = 'https://de.m.wikipedia.org/wiki/Wikipedia:Hauptseite?banner={{banner}}&devMode&useskin=minerva'
 preview_url_darkmode = 'https://de.m.wikipedia.org/wiki/Wikipedia:Hauptseite?banner={{banner}}&devMode&useskin=minerva&minervanightmode=1'
 wrapper_template = "wikipedia_org"
-thank_you_source = "MediaWiki:WMDE_Fundraising/Thank_You_Content_2025"
+thank_you_source = "MediaWiki:WMDE_Fundraising/Thank_You_Content_2026_de"
 
 [thank_you_mobile.banners.ctrl]
 filename = "./banners/thank_you/banner_ctrl.de.ts"
@@ -102,7 +102,7 @@ preview_link_offline = ""
 preview_url = 'https://en.m.wikipedia.org/wiki/Main_Page?banner={{banner}}&devMode&useskin=minerva'
 preview_url_darkmode = 'https://en.m.wikipedia.org/wiki/Main_Page?banner={{banner}}&devMode&useskin=minerva&minervanightmode=1'
 wrapper_template = "wikipedia_org"
-thank_you_source = "MediaWiki:WMDE_Fundraising/Thank_You_Content_2025_en"
+thank_you_source = "MediaWiki:WMDE_Fundraising/Thank_You_Content_2026_en"
 
 [thank_you_mobile_en.banners.ctrl]
 filename = "./banners/thank_you/banner_ctrl.en.ts"
@@ -131,7 +131,7 @@ preview_link_offline = ""
 preview_url = 'https://de.wikipedia.org/wiki/Wikipedia:Hauptseite?banner={{banner}}&devMode'
 preview_url_darkmode = 'https://de.wikipedia.org/wiki/Wikipedia:Hauptseite?banner={{banner}}&devMode&vectornightmode=1'
 wrapper_template = "wikipedia_org"
-thank_you_source = "MediaWiki:WMDE_Fundraising/Thank_You_Content_2025"
+thank_you_source = "MediaWiki:WMDE_Fundraising/Thank_You_Content_2026_de"
 
 [thank_you_ipad.banners.ctrl]
 filename = "./banners/thank_you/banner_ctrl.de.ts"
@@ -162,12 +162,12 @@ wrapper_template = "wikipedia_de"
 wrap_in_wikitext = false
 
 [thank_you_wpde.banners.ctrl]
-filename = "./banners/thank_you/banner_ctrl.wpde.ts"
+filename = "./banners/thank_you/banner_ctrl.wpde.ts?desktop"
 pagename = "WPDE_FR_2026_Desktop_DE_ty_ctrl"
 tracking = "de-wpde-ty-270104-ctrl"
 
 [thank_you_wpde.banners.var]
-filename = "./banners/thank_you/banner_var.wpde.ts"
+filename = "./banners/thank_you/banner_var.wpde.ts?desktop"
 pagename = "WPDE_FR_2026_Desktop_DE_ty_var"
 tracking = "de-wpde-ty-270104-var"
 
@@ -185,11 +185,11 @@ wrapper_template = "wikipedia_de"
 wrap_in_wikitext = false
 
 [thank_you_wpde_mobile.banners.ctrl]
-filename = "./banners/thank_you/banner_ctrl.wpde.ts"
+filename = "./banners/thank_you/banner_ctrl.wpde.ts?mobile"
 pagename = "WPDE_FR_2026_Mobile_DE_ty_ctrl"
 tracking = "de-wpde-mob-ty-270104-ctrl"
 
 [thank_you_wpde_mobile.banners.var]
-filename = "./banners/thank_you/banner_var.wpde.ts"
+filename = "./banners/thank_you/banner_var.wpde.ts?mobile"
 pagename = "WPDE_FR_2026_Mobile_DE_ty_var"
 tracking = "de-wpde-mob-ty-270104-var"

@@ -16,10 +16,10 @@
 @import "blocks/button.css";
 @import "blocks/checkmark-list.css";
 @import "blocks/close-button.css";
-@import "blocks/cta.css";
 @import "blocks/icon-text.css";
 @import "blocks/link-button.css";
 @import "blocks/mini-banner.css";
 @import "blocks/modal.css";
 @import "blocks/progress.css";
 @import "blocks/prose.css";
+@import '@src/styles/blocks/nav-button.css';
