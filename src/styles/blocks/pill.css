@@ -1,0 +1,18 @@
+.wmde-b-pill {
+	--height: var( --pill-height, 1lh );
+	--color: var( --pill-color );
+	--background: var( --pill-background );
+	--font-size: var( --pill-font-size, var( --type-step-0 ) );
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: var( --height );
+	border-radius: calc( var( --height ) / 2 );
+	padding: 0 calc( var( --height ) / 4 );
+	color: var( --color );
+	background: var( --background );
+	font-size: var( --font-size );
+	font-weight: var( --pill-font-weight, var( --font-normal ) );
+	border: var( --pill-border-width, 0 ) solid var( --color );
+}
