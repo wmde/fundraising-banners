@@ -1,0 +1,130 @@
+@keyframes fade-in {
+	0% {
+		opacity: 0;
+		transform: scale( 1.1 );
+		display: none;
+	}
+
+	100% {
+		opacity: 1;
+		transform: scale( 1 );
+		display: block;
+	}
+}
+
+.wmde-b-upsell-modal {
+	--flow-space: var( --space-s );
+	flex-direction: column;
+	padding-inline: 0;
+	padding-block: 0;
+	overflow: hidden;
+	border: 0;
+	margin-inline: auto;
+	max-height: calc( 100vh - var( --space-xs ) * 2 );
+	max-width: 40rem;
+	min-width: 10rem;
+}
+
+.wmde-b-upsell-modal::backdrop {
+	background: var( --color-black-transparent-80 );
+}
+
+.wmde-b-upsell-modal[ open ] {
+	animation: fade-in 200ms ease-in-out;
+	display: flex;
+}
+
+@media ( prefers-reduced-motion ) {
+	.wmde-b-upsell-modal[ open ] {
+		animation-duration: 0ms;
+	}
+}
+
+.wmde-b-upsell-modal__heading {
+	height: var( --banner-header-height, 1.8lh );
+	margin-block: var( --space-2xs );
+	padding-inline: var( --space-m );
+}
+
+.wmde-b-upsell-modal__scroll {
+	overflow-y: auto;
+	height: 100%;
+}
+
+.wmde-b-upsell-modal__content {
+	padding-block-end: var( --space-m );
+	padding-inline: var( --space-m );
+}
+
+.wmde-b-upsell-modal__callout {
+	border: 1px solid var( --upsell-callout-border );
+	padding: var( --gutter );
+}
+
+.wmde-b-upsell-modal__callout-columns {
+	--flow-space: var( --space-3xs );
+
+	display: flex;
+	align-items: center;
+	text-align: center;
+	font-size: var( --type-step-00 );
+}
+
+.wmde-b-upsell-modal__callout-columns > * {
+	flex: 1 1 25%;
+}
+
+.wmde-b-upsell-modal__line {
+	display: flex;
+	height: 3px;
+	width: auto;
+
+	/* Manually bumping the line to fit behind the tick icons */
+	margin-block-start: 0.66rem;
+	margin-inline: 37.5% 12.5%;
+}
+
+.wmde-b-upsell-modal__line::before {
+	content: '';
+	width: 100%;
+	height: 100%;
+	max-width: 0;
+	background: var( --upsell-callout-line );
+	transition: max-width 3s ease-in-out;
+	flex: 1 1 100%;
+}
+
+.wmde-b-upsell-modal--visible .wmde-b-upsell-modal__line::before {
+	max-width: 100%;
+}
+
+.wmde-b-upsell-modal__animated svg {
+	transform: scale( 0 );
+	transition: transform 0.75s ease-in-out;
+	transition-delay: calc( 1s * var( --index ) );
+}
+
+.wmde-b-upsell-modal--visible .wmde-b-upsell-modal__animated svg {
+	transform: scale( 1 );
+}
+
+.wmde-b-upsell-modal__animated strong {
+	display: inline-block;
+	transform: translateY( 0.2lh );
+	opacity: 0;
+	transition: transform 1s ease-in, opacity 0.5s ease-in-out;
+}
+
+.wmde-b-upsell-modal--visible .wmde-b-upsell-modal__animated strong {
+	transform: translate( 0 );
+	opacity: 1;
+}
+
+.wmde-b-upsell-modal__buttons {
+	display: flex;
+	gap: var( --space-s );
+}
+
+.wmde-b-upsell-modal__buttons button {
+	flex: 1 1 50%;
+}
