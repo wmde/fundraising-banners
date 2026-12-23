@@ -4,7 +4,6 @@ import type { VueWrapper } from '@vue/test-utils';
 import { mount } from '@vue/test-utils';
 import BannerModal from '@banners/thank_you/components/BannerModal.vue';
 import thankYouContent from '@test/fixtures/ThankYouContent';
-import BannerDisclosure from '@banners/thank_you/components/BannerDisclosure.vue';
 
 describe( 'BannerModal.vue', () => {
 	let showCallback: Mock;
@@ -22,8 +21,8 @@ describe( 'BannerModal.vue', () => {
 			props: {
 				visible: false,
 				thankYouContent,
-				membershipWithAmountUrl: 'MEMBERSHIP_WITH_AMOUNT_URL',
-				membershipWithoutAmountUrl: 'MEMBERSHIP_WITHOUT_AMOUNT_URL'
+				membershipUrl: 'MEMBERSHIP_URL',
+				buttonText: 'become-a-memberoni'
 			}
 		} );
 	};
@@ -43,7 +42,7 @@ describe( 'BannerModal.vue', () => {
 	it( 'Focuses when shown', async () => {
 		const wrapper = getWrapper();
 
-		const focusable = wrapper.find<HTMLElement>( '.wmde-c-wrapper' );
+		const focusable = wrapper.find<HTMLElement>( '.wmde-b-modal' );
 		focusable.element.focus = vi.fn();
 
 		await wrapper.setProps( { visible: true } );
@@ -54,23 +53,10 @@ describe( 'BannerModal.vue', () => {
 	it( 'Emits events', async () => {
 		const wrapper = getWrapper();
 
-		const disclosures = wrapper.findAllComponents( BannerDisclosure );
-		disclosures[ 0 ].vm.$emit( 'dialogueToggled', true );
-		disclosures[ 0 ].vm.$emit( 'dialogueToggled', false );
-		disclosures[ 1 ].vm.$emit( 'dialogueToggled', true );
-		disclosures[ 1 ].vm.$emit( 'dialogueToggled', false );
+		await wrapper.find( '.wmde-b-close-button' ).trigger( 'click' );
+		await wrapper.find( '.wmde-b-button' ).trigger( 'click' );
 
-		await wrapper.find( '.wmde-b-close-button button' ).trigger( 'click' );
-		const ctaFiveEuroAmount = wrapper.find( '.wmde-b-cta > div:first-child a' );
-		await ctaFiveEuroAmount.trigger( 'click' );
-		const ctaOtherAmount = wrapper.find( '.wmde-b-cta > div:last-child a' );
-		await ctaOtherAmount.trigger( 'click' );
-
-		expect( wrapper.emitted( 'dialogueOpened' ).length ).toStrictEqual( 2 );
-		expect( wrapper.emitted( 'dialogueOpened' )[ 0 ][ 0 ] ).toStrictEqual( 'knowledge' );
-		expect( wrapper.emitted( 'dialogueOpened' )[ 1 ][ 0 ] ).toStrictEqual( 'help' );
 		expect( wrapper.emitted( 'close' ).length ).toStrictEqual( 1 );
-		expect( wrapper.emitted( 'membershipWithAmount' ).length ).toStrictEqual( 1 );
-		expect( wrapper.emitted( 'membershipWithoutAmount' ).length ).toStrictEqual( 1 );
+		expect( wrapper.emitted( 'submit' ).length ).toStrictEqual( 1 );
 	} );
 } );

@@ -2,35 +2,20 @@
 	<div class="wmde-banner-wrapper" :class="contentState">
 		<MiniBanner
 			:thank-you-content="thankYouContent"
+			:use-of-funds-url="useOfFundsURL"
 			@close="close"
 			@readMore="showModal"
+			@use-of-funds="useOfFunds"
 		/>
 
 		<BannerModal
 			:visible="contentState === ContentStates.Full"
 			:thank-you-content="thankYouContent"
-			:membership-with-amount-url="membershipWithAmountURL"
-			:membership-without-amount-url="membershipWithoutAmountURL"
+			:button-text="buttonText"
+			:membership-url="membershipURL"
 			@close="hideModal"
-			@membership-with-amount="membershipWithAmount"
-			@membership-without-amount="membershipWithoutAmount"
-			@dialogue-opened="dialogueOpened"
-		>
-			<template #subscribe>
-				<a
-					:href="subscribeURL"
-					@click.prevent="subscribe"
-					target="_blank">
-					<small>{{ thankYouContent[ 'more-info' ] }}</small>
-				</a>
-				<a
-					:href="useOfFundsURL"
-					@click.prevent="useOfFunds"
-					target="_blank">
-					<small>{{ thankYouContent[ 'use-of-funds' ] }}</small>
-				</a>
-			</template>
-		</BannerModal>
+			@submit="becomeAMember"
+		/>
 	</div>
 </template>
 
@@ -46,7 +31,7 @@ import MiniBanner from '../components/MiniBanner.vue';
 import BannerModal from './BannerModal.vue';
 import { ThankYouModalHiddenEvent } from '@src/tracking/events/ThankYouModalHiddenEvent';
 import type { ThankYouContent } from '@src/domain/EditableContent/ThankYouContent';
-import { ThankYouSectionExpandedEvent } from '@src/tracking/events/ThankYouSectionExpandedEvent';
+import type { ImpressionCount } from '@src/utils/ImpressionCount';
 
 enum ContentStates {
 	Mini = 'wmde-banner-wrapper--mini',
@@ -55,10 +40,10 @@ enum ContentStates {
 
 interface Props {
 	thankYouContent: ThankYouContent;
-	subscribeURL: string;
+	buttonText: string;
 	useOfFundsURL: string;
-	membershipWithAmountURL: string;
-	membershipWithoutAmountURL: string;
+	membershipURL: string;
+	impressionCount: ImpressionCount;
 }
 
 const props = defineProps<Props>();
@@ -72,7 +57,7 @@ const close = (): void => {
 };
 
 const showModal = (): void => {
-	tracker.trackEvent( new ThankYouModalShownEvent() );
+	tracker.trackEvent( new ThankYouModalShownEvent( props.impressionCount.bannerCount ) );
 	emit( 'modalOpened' );
 	contentState.value = ContentStates.Full;
 };
@@ -88,20 +73,8 @@ const submit = ( url: string, userChoice: string ): void => {
 	window.open( url, '_blank' );
 };
 
-const dialogueOpened = ( dialogueName: string ): void => {
-	tracker.trackEvent( new ThankYouSectionExpandedEvent( dialogueName ) );
-};
-
-const membershipWithAmount = (): void => {
-	submit( props.membershipWithAmountURL, 'with-amount-5' );
-};
-
-const membershipWithoutAmount = (): void => {
-	submit( props.membershipWithoutAmountURL, 'without-amount' );
-};
-
-const subscribe = (): void => {
-	submit( props.subscribeURL, 'subscribe' );
+const becomeAMember = (): void => {
+	submit( props.membershipURL, 'join-button' );
 };
 
 const useOfFunds = (): void => {

@@ -13,17 +13,20 @@ import BannerConductor from '@src/components/BannerConductor/BannerConductor.vue
 import { WindowResizeHandler } from '@src/utils/ResizeHandler';
 import Banner from './components/BannerCtrl.vue';
 import eventMappings from './event_map';
-import { createTrackedURL, MEMBERSHIP_FORM_URL, SUBSCRIBE_URL, USE_OF_FUNDS_URL } from './createTrackedURL';
+import { createTrackedURL, MEMBERSHIP_FORM_URL, USE_OF_FUNDS_URL } from './createTrackedURL';
 import { Locales } from '@src/domain/Locales';
 import { WindowTimer } from '@src/utils/Timer';
 import { ThankYouContentFactoryEn } from '@src/utils/ThankYou/Factories/ThankYouContentFactoryEn';
+import { Translator } from '@src/Translator';
+import messages from './messages.en';
+import TranslationPlugin from '@src/TranslationPlugin';
 
 const mediaWiki = new WindowMediaWiki();
 const page = new PageWPORG( mediaWiki, ( new SkinFactory( mediaWiki ) ).getSkin(), new WindowSizeIssueChecker( 0 ) );
 const runtimeEnvironment = new UrlRuntimeEnvironment( window.location );
 const impressionCount = new LocalImpressionCount( page.getTracking().keyword, runtimeEnvironment );
 const tracker = new LegacyTrackerWPORG( mediaWiki, page.getTracking().keyword, eventMappings, runtimeEnvironment );
-const thankYouContentFactory = new ThankYouContentFactoryEn();
+const thankYouContent = ( new ThankYouContentFactoryEn() ).getThankYouContentLoader().getContent();
 
 const app = createVueApp( BannerConductor, {
 	page,
@@ -33,27 +36,22 @@ const app = createVueApp( BannerConductor, {
 	},
 	bannerCategory: 'fundraisingThankyou',
 	bannerProps: {
-		thankYouContent: thankYouContentFactory.getThankYouContentLoader().getContent(),
-		subscribeURL: createTrackedURL( SUBSCRIBE_URL, page.getTracking(), impressionCount, { locale: Locales.EN } ),
+		thankYouContent,
+		buttonText: thankYouContent[ 'main-message-button-var' ],
 		useOfFundsURL: createTrackedURL( USE_OF_FUNDS_URL, page.getTracking(), impressionCount, { locale: Locales.EN } ),
-		membershipWithAmountURL: createTrackedURL( MEMBERSHIP_FORM_URL, page.getTracking(), impressionCount, {
+		membershipURL: createTrackedURL( MEMBERSHIP_FORM_URL, page.getTracking(), impressionCount, {
 			locale: Locales.EN,
-			interval: '1',
-			fee: '500',
 			type: 'sustaining',
 			mf: '1'
 		} ),
-		membershipWithoutAmountURL: createTrackedURL( MEMBERSHIP_FORM_URL, page.getTracking(), impressionCount, {
-			locale: Locales.EN,
-			type: 'sustaining',
-			mf: '1'
-		} )
+		impressionCount
 	},
 	resizeHandler: new WindowResizeHandler(),
 	banner: Banner,
 	impressionCount
 } );
 
+app.use( TranslationPlugin, new Translator( messages ) );
 app.provide( 'tracker', tracker );
 app.provide( 'timer', new WindowTimer() );
 

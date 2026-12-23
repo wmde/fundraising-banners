@@ -12,8 +12,16 @@ import { BannerStates } from '@src/components/BannerConductor/StateMachine/Banne
 import { TimerStub } from '@test/fixtures/TimerStub';
 import { ThankYouModalHiddenEvent } from '@src/tracking/events/ThankYouModalHiddenEvent';
 import thankYouContent from '@test/fixtures/ThankYouContent';
-import { ThankYouSectionExpandedEvent } from '@src/tracking/events/ThankYouSectionExpandedEvent';
-import BannerDisclosure from '@banners/thank_you/components/BannerDisclosure.vue';
+import type { ImpressionCount } from '@src/utils/ImpressionCount';
+
+const impressionCount: ImpressionCount = {
+	bannerCount: 42,
+	bannerCountIncremented: undefined,
+	getRemainingImpressions: undefined,
+	incrementImpressionCounts: undefined,
+	overallCount: undefined,
+	overallCountIncremented: undefined
+};
 
 describe( 'BannerCtrl.vue', () => {
 	let tracker: Tracker;
@@ -33,10 +41,10 @@ describe( 'BannerCtrl.vue', () => {
 			props: {
 				bannerState: BannerStates.Pending,
 				thankYouContent,
-				subscribeURL: 'SUBSCRIBE URL',
+				buttonText: 'become-a-memberoni',
 				useOfFundsURL: 'USE OF FUNDS',
-				membershipWithAmountURL: 'WITH_AMOUNT',
-				membershipWithoutAmountURL: 'WITHOUT_AMOUNT'
+				membershipURL: 'BECOME_A_MEMBER',
+				impressionCount
 			},
 			global: {
 				mocks: {
@@ -53,7 +61,7 @@ describe( 'BannerCtrl.vue', () => {
 	it( 'emits close event', () => {
 		const wrapper = getWrapper();
 
-		wrapper.find( '.wmde-b-close-button button' ).trigger( 'click' );
+		wrapper.find( '.wmde-b-close-button' ).trigger( 'click' );
 
 		expect( wrapper.emitted( 'bannerClosed' ).length ).toStrictEqual( 1 );
 		expect( wrapper.emitted( 'bannerClosed' )[ 0 ][ 0 ] ).toStrictEqual( new CloseEvent( 'MainBanner', CloseChoices.Close ) );
@@ -66,7 +74,7 @@ describe( 'BannerCtrl.vue', () => {
 
 		expect( showCallback ).toHaveBeenCalled();
 
-		await wrapper.find( '.wmde-b-modal .wmde-b-close-button button' ).trigger( 'click' );
+		await wrapper.find( '.wmde-b-modal .wmde-b-close-button' ).trigger( 'click' );
 
 		expect( closeCallback ).toHaveBeenCalled();
 	} );
@@ -77,21 +85,21 @@ describe( 'BannerCtrl.vue', () => {
 		wrapper.find( '.wmde-b-mini-cta button' ).trigger( 'click' );
 
 		expect( tracker.trackEvent ).toHaveBeenCalledOnce();
-		expect( tracker.trackEvent ).toHaveBeenCalledWith( new ThankYouModalShownEvent() );
+		expect( tracker.trackEvent ).toHaveBeenCalledWith( new ThankYouModalShownEvent( 42 ) );
 		expect( wrapper.emitted( 'modalOpened' ).length ).toStrictEqual( 1 );
 	} );
 
 	it( 'emits modal hidden events', () => {
 		const wrapper = getWrapper();
 
-		wrapper.find( '.wmde-b-modal .wmde-b-close-button button' ).trigger( 'click' );
+		wrapper.find( '.wmde-b-modal .wmde-b-close-button' ).trigger( 'click' );
 
 		expect( tracker.trackEvent ).toHaveBeenCalledOnce();
 		expect( tracker.trackEvent ).toHaveBeenCalledWith( new ThankYouModalHiddenEvent() );
 		expect( wrapper.emitted( 'modalClosed' ).length ).toStrictEqual( 1 );
 	} );
 
-	it( 'redirects when membership buttons are clicked', async () => {
+	it( 'redirects when membership button is clicked', async () => {
 		let location: string|URL = '';
 		window.open = ( url ) => {
 			location = url;
@@ -99,47 +107,23 @@ describe( 'BannerCtrl.vue', () => {
 		};
 		const wrapper = getWrapper();
 
-		const ctaFiveEuroAmount = wrapper.find( '.wmde-b-cta > div:first-child a' );
-		await ctaFiveEuroAmount.trigger( 'click' );
+		const joinButton = wrapper.find( '.wmde-b-modal a' );
+		await joinButton.trigger( 'click' );
 
-		expect( location ).toStrictEqual( 'WITH_AMOUNT' );
-
-		const ctaOtherAmount = wrapper.find( '.wmde-b-cta > div:last-child a' );
-		await ctaOtherAmount.trigger( 'click' );
-
-		expect( location ).toStrictEqual( 'WITHOUT_AMOUNT' );
+		expect( location ).toStrictEqual( 'BECOME_A_MEMBER' );
 	} );
 
-	it( 'tracks when membership buttons are clicked', async () => {
+	it( 'tracks when membership button is clicked', async () => {
 		window.open = () => {
 			return this;
 		};
 		const wrapper = getWrapper();
 
-		const ctaFiveEuroAmount = wrapper.find( '.wmde-b-cta > div:first-child a' );
-		await ctaFiveEuroAmount.trigger( 'click' );
-		const ctaOtherAmount = wrapper.find( '.wmde-b-cta > div:last-child a' );
-		await ctaOtherAmount.trigger( 'click' );
+		const joinButton = wrapper.find( '.wmde-b-modal a' );
+		await joinButton.trigger( 'click' );
 
-		expect( tracker.trackEvent ).toBeCalledTimes( 2 );
-		expect( tracker.trackEvent ).toBeCalledWith( new BannerSubmitEvent( 'ThankYouBanner', 'with-amount-5' ) );
-		expect( tracker.trackEvent ).toBeCalledWith( new BannerSubmitEvent( 'ThankYouBanner', 'without-amount' ) );
-	} );
-
-	it( 'tracks and redirects when subscribe link is clicked', async () => {
-		let location: string|URL = '';
-		window.open = ( url ) => {
-			location = url;
-			return this;
-		};
-		const wrapper = getWrapper();
-
-		const subscribeLink = wrapper.find( 'footer p:first-child a:first-child' );
-		await subscribeLink.trigger( 'click' );
-
-		expect( location ).toStrictEqual( 'SUBSCRIBE URL' );
 		expect( tracker.trackEvent ).toBeCalledTimes( 1 );
-		expect( tracker.trackEvent ).toBeCalledWith( new BannerSubmitEvent( 'ThankYouBanner', 'subscribe' ) );
+		expect( tracker.trackEvent ).toBeCalledWith( new BannerSubmitEvent( 'ThankYouBanner', 'join-button' ) );
 	} );
 
 	it( 'tracks and redirects when use of funds link is clicked', async () => {
@@ -151,25 +135,11 @@ describe( 'BannerCtrl.vue', () => {
 		Object.defineProperty( window, 'location', { writable: true, configurable: true, value: location } );
 		const wrapper = getWrapper();
 
-		const useOfFundsLink = wrapper.find( 'footer p:first-child a:last-child' );
+		const useOfFundsLink = wrapper.find( '.wmde-b-mini header a' );
 		await useOfFundsLink.trigger( 'click' );
 
 		expect( location ).toStrictEqual( 'USE OF FUNDS' );
 		expect( tracker.trackEvent ).toBeCalledTimes( 1 );
 		expect( tracker.trackEvent ).toBeCalledWith( new BannerSubmitEvent( 'ThankYouBanner', 'use-of-funds' ) );
-	} );
-
-	it( 'tracks when dialogues are opened', async () => {
-		const wrapper = getWrapper();
-
-		const disclosures = wrapper.findAllComponents( BannerDisclosure );
-		disclosures[ 0 ].vm.$emit( 'dialogueToggled', true );
-		disclosures[ 0 ].vm.$emit( 'dialogueToggled', false );
-		disclosures[ 1 ].vm.$emit( 'dialogueToggled', true );
-		disclosures[ 1 ].vm.$emit( 'dialogueToggled', false );
-
-		expect( tracker.trackEvent ).toBeCalledTimes( 2 );
-		expect( tracker.trackEvent ).toBeCalledWith( new ThankYouSectionExpandedEvent( 'knowledge' ) );
-		expect( tracker.trackEvent ).toBeCalledWith( new ThankYouSectionExpandedEvent( 'help' ) );
 	} );
 } );

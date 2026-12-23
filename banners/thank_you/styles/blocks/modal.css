@@ -12,49 +12,66 @@
 }
 
 .wmde-b-modal {
-	--modal-backdrop: var( --colour-blue-100 );
-	--wrapper-max-width: 80rem;
+	--modal-backdrop: var( --color-black-transparent-80 );
+	--modal-background: var( --colour-white );
 	--close-padding: var( --space-xs );
 	--close-margin: var( --space-3xs );
+	--flow-space: var( --space-s );
+	--nav-button-padding: var( --space-s );
 
+	background: var( --modal-background );
+	flex-direction: column;
+	padding-inline: 0;
+	padding-block: 0;
+	overflow: hidden;
 	border: 0;
-	padding: 0;
-	margin: 0;
-	background: transparent;
-	inset: 0;
-}
-
-.wmde-b-modal > div {
-	padding-block: var( --space-s );
-}
-
-.wmde-b-modal[ open ] {
-	width: 100vw;
-	/* stylelint-disable */
-	height: 100vh;
-	height: -webkit-fill-available;
-	/* stylelint-enable */
-	max-width: 100vw;
-	max-height: 100vh;
-	display: flex;
-	align-items: safe center;
-	animation: fade-in 300ms ease-in-out;
+	margin-inline: auto;
+	max-width: 80rem;
+	min-width: 10rem;
+	max-height: calc( 100vh - var( --space-s ) * 2 );
 }
 
 .wmde-b-modal::backdrop {
 	background: var( --modal-backdrop );
 }
 
+.wmde-b-modal[ open ] {
+	animation: fade-in 200ms ease-in-out;
+	display: flex;
+}
+
+.wmde-b-modal__heading {
+	height: 2lh;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	border-bottom: 1px solid var( --hr-stroke );
+}
+
+.wmde-b-modal__scroll {
+	height: 100%;
+	overflow-y: auto;
+}
+
+.wmde-b-modal__content {
+	padding-block: var( --space-s-l );
+	padding-inline: var( --space-s-l );
+}
+
+.wmde-b-modal h2 {
+	font-weight: var( --font-bold );
+}
+
 .wmde-b-modal footer {
-	--gutter: var( --space-m );
+	--gutter: var( --space-3xs ) var( --space-m );
 }
 
 .skin-theme-clientpref-night .wmde-b-modal {
-	--modal-backdrop: var( --colour-grey-700 );
+	--modal-background: var( --colour-grey-700 );
 }
 
 @media ( prefers-color-scheme: dark ) {
 	.skin-theme-clientpref-os .wmde-b-modal {
-		--modal-backdrop: var( --colour-grey-700 );
+		--modal-background: var( --colour-grey-700 );
 	}
 }

@@ -7,6 +7,8 @@
 	--colour-grey-700: #282828;
 	--colour-grey-800: #131313;
 
+	--color-black-transparent-80: rgb( 0 0 0 / 80% );
+
 	--colour-yellow-500: #FFC825;
 
 	--colour-blue-100: #DCE4E8;
@@ -62,53 +64,41 @@
 
 	--wrapper-max-width: 99.75rem; /* Match Vector 2022 */
 	--mini-banner-height: 294px;
+	--nav-button-padding: 0;
 
-	--hr-stroke: var(--colour-grey-300);
+	--hr-stroke: var(--colour-grey-200);
 	--selection-background: var(--colour-blue-500);
 	--selection-colour: var(--colour-white);
 	--focus-colour: var(--colour-blue-500);
+	--nav-hover-background: transparent;
 
 	--font-colour: var(--colour-black);
 	--link-colour: var(--colour-blue-500);
-	--link-colour-hover: oklch(from var(--colour-blue-500) 40% c h);
+	--link-colour-hover: var(--colour-blue-300);
 
 	--tick-icon-fill: var(--colour-blue-500);
 	--heart-icon-fill: var(--colour-blue-green-500);
-	--globe-icon-fill: var(--colour-blue-500);
 	--members-icon-fill: var(--colour-blue-500);
-	--chevron-down-icon-fill: var(--colour-blue-500);
-	--people-icon-fill: var(--colour-black);
-	--average-icon-fill: var(--colour-black);
-	--coin-icon-fill: var(--colour-black);
-	--birthday-icon-fill: var(--colour-white);
 }
 
 .skin-theme-clientpref-night .wmde-banner {
 	--font-colour: var(--colour-white);
+
 	--link-colour: var(--colour-blue-300);
-	--link-colour-hover: oklch(from var(--colour-blue-500) 80% c h);
+	--link-colour-hover: var(--colour-white);
 
 	--tick-icon-fill: var(--colour-blue-300);
-	--globe-icon-fill: var(--colour-blue-300);
 	--members-icon-fill: var(--colour-blue-300);
-	--chevron-down-icon-fill: var(--colour-blue-300);
-	--people-icon-fill: var(--colour-white);
-	--average-icon-fill: var(--colour-white);
-	--coin-icon-fill: var(--colour-white);
 }
 
 @media ( prefers-color-scheme: dark ) {
 	.skin-theme-clientpref-os .wmde-banner {
 		--font-colour: var(--colour-white);
+
 		--link-colour: var(--colour-blue-300);
-		--link-colour-hover: oklch(from var(--colour-blue-500) 80% c h);
+		--link-colour-hover: var(--colour-white);
 
 		--tick-icon-fill: var(--colour-blue-300);
-		--globe-icon-fill: var(--colour-blue-300);
 		--members-icon-fill: var(--colour-blue-300);
-		--chevron-down-icon-fill: var(--colour-blue-300);
-		--people-icon-fill: var(--colour-white);
-		--average-icon-fill: var(--colour-white);
-		--coin-icon-fill: var(--colour-white);
 	}
 }

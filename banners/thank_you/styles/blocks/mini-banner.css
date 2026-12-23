@@ -1,6 +1,7 @@
 .wmde-b-mini {
 	--mini-banner-background: var( --colour-white );
 	--mini-banner-shadow: 0 3px 0.6em rgb( 60 60 60 / 40% );
+	--cluster-horizontal-alignment: flex-end;
 
 	min-height: var( --mini-banner-height );
 	background: var( --mini-banner-background );
@@ -35,6 +36,13 @@
 	min-width: 75%;
 }
 
+.wmde-b-mini header {
+	--gutter: var( --space-l );
+	--cluster-vertical-alignment: stretch;
+
+	min-height: 1.5lh;
+}
+
 .wmde-b-mini-content h2 {
 	font-size: var( --type-step-5 );
 }
@@ -42,6 +50,10 @@
 .wmde-b-mini-content p {
 	text-wrap: balance;
 	font-size: var( --type-step-0-1 );
+}
+
+.wmde-b-mini a {
+	font-size: var( --type-step-000 );
 }
 
 .skin-theme-clientpref-night .wmde-b-mini {
@@ -57,9 +69,8 @@
 }
 
 @media ( max-width: 500px ) {
-	.wmde-b-mini-content {
-		display: block;
-		margin-top: -1.5lh;
+	.wmde-b-mini header {
+		--cluster-horizontal-alignment: space-between;
 	}
 	.wmde-b-mini-content > :last-child {
 		font-size: var( --type-step-0 );
